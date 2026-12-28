@@ -11,7 +11,7 @@ export const cases: Case[] = [
     slug: "01-stream-bursts",
     title: "Stream bursts",
     problem: "A price stream sends thousands of messages per second and the UI freezes.",
-    ready: false,
+    ready: true,
   },
   {
     slug: "02-large-grid",

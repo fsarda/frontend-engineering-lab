@@ -1,0 +1,12 @@
+{
+  "name": "@lab/ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./base.css": "./src/base.css"
+  },
+  "dependencies": { "@lab/perf-kit": "workspace:*" },
+  "peerDependencies": { "react": "catalog:" }
+}

@@ -4,7 +4,7 @@ Shared measurement for every case, so results can be compared.
 
 | Metric | Source | Unit |
 | --- | --- | --- |
-| `fps` | `requestAnimationFrame` | frames per second |
+| `frame` | `requestAnimationFrame` | ms between frames |
 | `long-task`, `long-animation-frame` | `PerformanceObserver` | ms |
 | `commit:<id>` | React `<Profiler>` | ms per commit |
 | `INP`, `LCP`, `CLS` | `web-vitals` | ms, ms, score |
@@ -20,12 +20,12 @@ const { recorder } = startSession();
   <Grid />
 </CommitProfiler>;
 
-recorder.report(); // { durationMs, metrics: { fps: { count, min, median, p95, max, total }, … } }
+recorder.report(); // { durationMs, metrics: { frame: { count, min, median, p95, max, total }, … } }
 ```
 
 ## Limits
 
-- For `fps`, lower is worse: read `median` and `min`. `p95` and `max` describe the best windows.
+- `averageFps(report)` gives frames per second over the whole report. It counts frozen time, which a median of short samples hides.
 - Chromium supports every metric. Other browsers may lack `long-task` or `long-animation-frame`.
 - `<Profiler>` needs React's profiling build. [`vite.shared.ts`](../../vite.shared.ts) sets it up.
 - Samples stay in memory until `recorder.reset()`.

@@ -4,6 +4,7 @@
  *
  *   pnpm bench                    5 runs of 5 s with 4x CPU throttling
  *   pnpm bench --runs 1 --ms 2000
+ *   pnpm bench --only optimized   scenarios whose name includes "optimized"
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import { cpus } from "node:os";
@@ -19,10 +20,11 @@ const { values } = parseArgs({
     runs: { type: "string", default: "5" },
     ms: { type: "string", default: "5000" },
     throttle: { type: "string", default: "4" },
+    only: { type: "string", default: "" },
   },
 });
 
-function positive(name: keyof typeof values): number {
+function positive(name: "runs" | "ms" | "throttle"): number {
   const value = Number(values[name]);
   if (!(value > 0)) throw new Error(`--${name} must be a positive number`);
   return value;
@@ -67,24 +69,24 @@ const browser = await chromium.launch();
 
 try {
   const baseUrl = server.resolvedUrls!.local[0]!;
-  for (const scenario of scenarios) {
+  for (const scenario of scenarios.filter(({ name }) => name.includes(values.only))) {
     const reports: PerfReport[] = [];
     for (let run = 0; run < runs; run += 1) reports.push(await measure(browser, baseUrl, scenario));
 
     // One slow run should not decide the result, so take the median of the runs.
-    const medians = Object.fromEntries(
-      scenario.expects.map((metric) => [metric, median(reports.map((report) => report.metrics[metric]!.median))]),
+    const results = Object.fromEntries(
+      Object.entries(scenario.results).map(([label, calculate]) => [label, median(reports.map(calculate))]),
     );
     const result = {
       scenario: scenario.name,
       date: new Date().toISOString(),
       environment: { cpu: cpus()[0]?.model, browser: browser.version(), cpuThrottle, runs, durationMs },
-      medians,
+      results,
       reports,
     };
     await writeFile(`${resultsDir}${scenario.name}.json`, `${JSON.stringify(result, null, 2)}\n`);
     console.log(scenario.name);
-    console.table(medians);
+    console.table(results);
   }
 } finally {
   await browser.close();

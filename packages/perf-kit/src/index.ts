@@ -1,4 +1,4 @@
-export { startFpsMeter } from "./fps.ts";
+export { averageFps, startFrameMeter } from "./fps.ts";
 export { observeMainThread, observeWebVitals } from "./observers.ts";
 export { mountOverlay } from "./overlay.ts";
 export { createRecorder } from "./recorder.ts";
