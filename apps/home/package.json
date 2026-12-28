@@ -1,0 +1,14 @@
+{
+  "name": "@lab/home",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "vite build" },
+  "dependencies": {
+    "@lab/data-sim": "workspace:*",
+    "@lab/perf-kit": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "rxjs": "catalog:"
+  }
+}

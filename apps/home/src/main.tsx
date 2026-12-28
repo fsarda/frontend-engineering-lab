@@ -1,0 +1,13 @@
+import { startSession } from "@lab/perf-kit";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { App } from "./App.tsx";
+import "./styles.css";
+
+const { recorder } = startSession();
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <App recorder={recorder} />
+  </StrictMode>,
+);
