@@ -1,0 +1,12 @@
+{
+  "name": "@lab/benchmarks",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "bench": "node run.ts" },
+  "dependencies": {
+    "@lab/perf-kit": "workspace:*",
+    "playwright": "1.63.0",
+    "vite": "^8.4.6"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "frontend-engineering-lab",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "dev": "pnpm --filter @lab/home dev",
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && pnpm --filter \"./apps/*\" build",
+    "preview": "vite preview --outDir dist",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "bench": "pnpm --filter @lab/benchmarks bench"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "^6.4.0",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

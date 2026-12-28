@@ -1,3 +1,58 @@
-# react-playground
+# Frontend engineering lab
 
 Common frontend performance problems, each solved twice (naive and optimized) and measured with the same tools.
+
+## Cases
+
+| Case | Problem | Status |
+| --- | --- | --- |
+| [1. Stream bursts](apps/01-stream-bursts) | Thousands of messages per second freeze the UI | Planned |
+| [2. Large live grid](apps/02-large-grid) | 10,000 rows re-render on every update | Planned |
+| [3. Data formatting](apps/03-data-formatting) | Formatting thousands of values per second | Planned |
+| [4. Async races](apps/04-async-races) | Stale results and wasted requests | Planned |
+| [5. UI observability](apps/05-ui-observability) | No data on how the UI performs for real users | Planned |
+
+Each case README covers the problem, the hypothesis, the measurement, the solution, and the result with its trade-offs.
+
+## Structure
+
+```
+apps/
+  home/           index page and a live check of the shared tools
+  01-… to 05-…    one app per case
+packages/
+  perf-kit/       shared measurement: FPS, long tasks, React commits, Web Vitals
+  data-sim/       seeded, simulated data
+benchmarks/       Playwright runner with CPU throttling
+docs/             published results
+```
+
+## Run it
+
+Needs Node 22.18 or later and pnpm.
+
+```sh
+pnpm install
+pnpm dev        # index page
+pnpm test
+pnpm typecheck
+```
+
+To run the benchmarks:
+
+```sh
+pnpm --filter @lab/benchmarks exec playwright install chromium
+pnpm build
+pnpm bench      # 5 runs, 4x CPU throttling, median of the runs
+```
+
+## Add a case
+
+1. Add `package.json`, `vite.config.ts` and `index.html` to its folder in `apps/`, using `apps/home` as a model. Pass the folder name to `labConfig`, so that it is published at `/<folder>/`.
+2. Call `startSession()` from `@lab/perf-kit` before rendering.
+3. Add a scenario for each version to `benchmarks/scenarios.ts`.
+4. Set `ready: true` in `apps/home/src/cases.ts`.
+
+## Related
+
+[web-api-playground](https://github.com/fsarda/web-api-playground) has short, framework-free examples of browser APIs.
