@@ -1,4 +1,5 @@
 import { startSession } from "@lab/perf-kit";
+import "@lab/ui/base.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App.tsx";

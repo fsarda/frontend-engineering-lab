@@ -1,9 +1,9 @@
 import { createInstruments, priceFeed } from "@lab/data-sim";
-import type { PerfReport, Recorder } from "@lab/perf-kit";
+import type { Recorder } from "@lab/perf-kit";
+import { useLiveReport } from "@lab/ui";
 import { useEffect, useState } from "react";
 
 const RATES = [100, 1_000, 10_000];
-const REFRESH_MS = 500;
 const instruments = createInstruments(500);
 
 function blockMainThread(ms: number) {
@@ -15,27 +15,14 @@ function blockMainThread(ms: number) {
 export function ToolkitCheck({ recorder }: { recorder: Recorder }) {
   const [rate, setRate] = useState(1_000);
   const [running, setRunning] = useState(false);
-  const [received, setReceived] = useState(0);
-  const [report, setReport] = useState<PerfReport>();
+  const report = useLiveReport(recorder, running);
 
   useEffect(() => {
     if (!running) return;
-
-    let count = 0;
-    setReceived(0);
-    recorder.reset();
-    const subscription = priceFeed({ instruments, messagesPerSecond: rate }).subscribe(() => {
-      count += 1;
-    });
-    const refresh = setInterval(() => {
-      setReceived(count);
-      setReport(recorder.report());
-    }, REFRESH_MS);
-
-    return () => {
-      subscription.unsubscribe();
-      clearInterval(refresh);
-    };
+    const subscription = priceFeed({ instruments, messagesPerSecond: rate }).subscribe(({ sentAt }) =>
+      recorder.record("delivery", performance.now() - sentAt),
+    );
+    return () => subscription.unsubscribe();
   }, [rate, running, recorder]);
 
   return (
@@ -66,35 +53,30 @@ export function ToolkitCheck({ recorder }: { recorder: Recorder }) {
       </div>
 
       {report && (
-        <>
-          <p>
-            Messages received: <strong data-testid="received">{received.toLocaleString("en")}</strong>
-          </p>
-          <div className="scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Metric</th>
-                  <th scope="col">Samples</th>
-                  <th scope="col">Median</th>
-                  <th scope="col">Min</th>
-                  <th scope="col">Max</th>
+        <div className="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Metric</th>
+                <th scope="col">Samples</th>
+                <th scope="col">Median</th>
+                <th scope="col">Min</th>
+                <th scope="col">Max</th>
+              </tr>
+            </thead>
+            <tbody>
+              {Object.entries(report.metrics).map(([name, metric]) => (
+                <tr key={name}>
+                  <th scope="row">{name}</th>
+                  <td>{metric.count}</td>
+                  <td>{metric.median.toFixed(1)}</td>
+                  <td>{metric.min.toFixed(1)}</td>
+                  <td>{metric.max.toFixed(1)}</td>
                 </tr>
-              </thead>
-              <tbody>
-                {Object.entries(report.metrics).map(([name, metric]) => (
-                  <tr key={name}>
-                    <th scope="row">{name}</th>
-                    <td>{metric.count}</td>
-                    <td>{metric.median.toFixed(1)}</td>
-                    <td>{metric.min.toFixed(1)}</td>
-                    <td>{metric.max.toFixed(1)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </section>
   );

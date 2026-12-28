@@ -11,4 +11,4 @@ priceFeed({ instruments, messagesPerSecond: 5_000 }).subscribe((tick) => {
 });
 ```
 
-It runs on the main thread, so generating messages costs a little of the time being measured. That cost is the same in both versions of a case.
+The feed runs in a Web Worker, so it behaves like a socket: each message arrives in its own task, and messages queue up while the main thread is busy. Generating the data does not take main-thread time.

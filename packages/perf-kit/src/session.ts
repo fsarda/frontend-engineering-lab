@@ -1,4 +1,4 @@
-import { startFpsMeter } from "./fps.ts";
+import { startFrameMeter } from "./fps.ts";
 import { observeMainThread, observeWebVitals } from "./observers.ts";
 import { mountOverlay } from "./overlay.ts";
 import { createRecorder, type Recorder } from "./recorder.ts";
@@ -19,9 +19,9 @@ declare global {
 export function startSession(): PerfSession {
   const recorder = createRecorder();
   const overlay = mountOverlay();
-  const stopFps = startFpsMeter((fps) => {
-    recorder.record("fps", fps);
-    overlay.setFps(fps);
+  const stopFrames = startFrameMeter({
+    onFrame: (ms) => recorder.record("frame", ms),
+    onFps: (fps) => overlay.setFps(fps),
   });
   const stopMainThread = observeMainThread(recorder);
   observeWebVitals(recorder);
@@ -30,7 +30,7 @@ export function startSession(): PerfSession {
   return {
     recorder,
     stop() {
-      stopFps();
+      stopFrames();
       stopMainThread();
       overlay.remove();
       delete window.__PERF__;

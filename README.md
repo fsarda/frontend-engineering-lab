@@ -4,9 +4,9 @@ Common frontend performance problems, each solved twice (naive and optimized) an
 
 ## Cases
 
-| Case | Problem | Status |
+| Case | Problem | Result |
 | --- | --- | --- |
-| [1. Stream bursts](apps/01-stream-bursts) | Thousands of messages per second freeze the UI | Planned |
+| [1. Stream bursts](apps/01-stream-bursts) | Thousands of messages per second freeze the UI | From 6 to 26 FPS at 10,000 messages/s, with 4x CPU throttling |
 | [2. Large live grid](apps/02-large-grid) | 10,000 rows re-render on every update | Planned |
 | [3. Data formatting](apps/03-data-formatting) | Formatting thousands of values per second | Planned |
 | [4. Async races](apps/04-async-races) | Stale results and wasted requests | Planned |
@@ -23,6 +23,7 @@ apps/
 packages/
   perf-kit/       shared measurement: FPS, long tasks, React commits, Web Vitals
   data-sim/       seeded, simulated data
+  ui/             base styles and shared controls
 benchmarks/       Playwright runner with CPU throttling
 docs/             published results
 ```
@@ -34,6 +35,7 @@ Needs Node 22.18 or later and pnpm.
 ```sh
 pnpm install
 pnpm dev        # index page
+pnpm --filter @lab/stream-bursts dev   # one case
 pnpm test
 pnpm typecheck
 ```
