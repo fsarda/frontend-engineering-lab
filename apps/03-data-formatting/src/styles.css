@@ -1,0 +1,12 @@
+caption {
+  padding: 1rem 0 0.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+.quotes {
+  /* Column widths do not depend on the text, which changes all the time. */
+  table-layout: fixed;
+  min-width: 34rem;
+}

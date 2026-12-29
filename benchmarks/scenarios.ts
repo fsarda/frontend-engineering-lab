@@ -59,6 +59,48 @@ function largeGrid(name: string, rows: string, updates: string): Scenario {
   };
 }
 
+const medianOf = (metric: string) => (report: PerfReport) => report.metrics[metric]!.median;
+
+function liveFormatting(name: string, label: string): Scenario {
+  return {
+    name: `data-formatting-live-${name}`,
+    path: "/03-data-formatting/",
+    async setup(page) {
+      await page.getByRole("radio", { name: label }).check();
+    },
+    start: startFeed,
+    expects: ["frame", "update"],
+    results: {
+      "average fps": averageFps,
+      "p95 frame (ms)": ({ metrics }) => metrics.frame!.p95,
+      "long tasks (% of time)": longTaskShare,
+      "median update (ms)": medianOf("update"),
+      "median rows per update": medianOf("rows-per-update"),
+    },
+  };
+}
+
+function bulkFormatting(name: string, button: string): Scenario {
+  return {
+    name: `data-formatting-bulk-${name}`,
+    path: "/03-data-formatting/",
+    async setup() {},
+    async start(page) {
+      await page.getByRole("button", { name: button }).click();
+      await page.getByText("ready in").waitFor();
+    },
+    expects: ["bulk-total", "bulk-longest-frame"],
+    results: {
+      "time to finish (ms)": medianOf("bulk-total"),
+      "longest frame (ms)": medianOf("bulk-longest-frame"),
+    },
+  };
+}
+
+const FORMAT_COSTS = ["Currency", "Percent", "Compact currency", "Time"].flatMap((value) =>
+  ["new", "toLocaleString", "cached"].map((method) => `format:${value}:${method}`),
+);
+
 export const scenarios: Scenario[] = [
   {
     name: "toolkit-check",
@@ -83,4 +125,19 @@ export const scenarios: Scenario[] = [
   largeGrid("visible-root", "Visible rows", "Root state"),
   largeGrid("visible-memo", "Visible rows", "Root state and memo"),
   largeGrid("visible-subscriptions", "Visible rows", "Subscription per row"),
+  liveFormatting("new", "New formatters in render"),
+  liveFormatting("cached", "Cached formatters in render"),
+  liveFormatting("pipeline", "Cached formatters in the stream"),
+  bulkFormatting("main", "On the main thread"),
+  bulkFormatting("worker", "In a Web Worker"),
+  {
+    name: "data-formatting-cost",
+    path: "/03-data-formatting/",
+    async setup() {},
+    async start(page) {
+      await page.getByRole("button", { name: "Measure formatting" }).click();
+    },
+    expects: FORMAT_COSTS,
+    results: Object.fromEntries(FORMAT_COSTS.map((metric) => [`${metric} (µs)`, medianOf(metric)])),
+  },
 ];
