@@ -9,14 +9,17 @@
   --white: hsla(0, 0%, 99%, 1);
   --bubblegum-pink: hsla(346, 91%, 65%, 1);
   --old-gold: hsla(252, 78%, 72%);
+  /* The same hues, dark enough to read on pearl aqua (contrast of at least 4.5). */
+  --bubblegum-pink-dark: hsla(346, 91%, 37%, 1);
+  --old-gold-dark: hsla(252, 78%, 55%, 1);
   --pearl-aqua: hsla(173, 55%, 74%, 1);
   --color-1: var(--space-indigo);
   --color-2: var(--pearl-aqua);
   --color-3: var(--pearl-aqua);
   --color-4: var(--bubblegum-pink);
-  --color-5: var(--bubblegum-pink);
+  --color-5: var(--bubblegum-pink-dark);
   --color-8: var(--old-gold);
-  --color-9: var(--old-gold);
+  --color-9: var(--old-gold-dark);
   --color-10: var(--old-gold);
   
 }
@@ -34,7 +37,7 @@ main {
 }
 
 h1 {
-  border: 1px dashed var(--color-4);
+  border: 1px dashed light-dark(var(--color-5), var(--color-4));
   padding: 0.5rem;
 }
 
@@ -50,7 +53,7 @@ h2 {
 }
 
 a {
-  color: light-dark(var(--color-8), var(--color-8));
+  color: light-dark(var(--color-9), var(--color-8));
 }
 
 .controls {
@@ -128,5 +131,5 @@ th:first-child {
   font-variant-numeric: tabular-nums;
 }
 .cases a {
-  color: light-dark(var(--color-4), var(--color-4));
+  color: light-dark(var(--color-5), var(--color-4));
 }
