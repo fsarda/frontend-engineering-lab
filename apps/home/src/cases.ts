@@ -23,7 +23,7 @@ export const cases: Case[] = [
     slug: "03-data-formatting",
     title: "Data formatting",
     problem: "Numbers, currencies and dates are formatted thousands of times per second.",
-    ready: false,
+    ready: true,
   },
   {
     slug: "04-async-races",
