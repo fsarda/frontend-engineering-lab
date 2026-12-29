@@ -1,7 +1,7 @@
 import { createInstruments } from "@lab/data-sim";
-import { averageFps, longTaskShare, samplesPerSecond, type PerfReport, type Recorder } from "@lab/perf-kit";
-import { CommitProfiler } from "@lab/perf-kit/react";
-import { Choice, LiveResults } from "@lab/ui";
+import { averageFps, longTaskShare, samplesPerSecond, type PerfReport, type Recorder, type VisitCollector } from "@lab/perf-kit";
+import { CommitProfiler, useVisitRun } from "@lab/perf-kit/react";
+import { Choice, labelOf, LiveResults } from "@lab/ui";
 import { useState } from "react";
 import { PriceBoard } from "./PriceBoard.tsx";
 import { usePrices, type Version } from "./usePrices.ts";
@@ -25,12 +25,13 @@ function LiveBoard(props: Omit<Parameters<typeof usePrices>[0], "instruments">) 
   return <PriceBoard prices={usePrices({ instruments, ...props })} />;
 }
 
-export function App({ recorder }: { recorder: Recorder }) {
+export function App({ recorder, visit }: { recorder: Recorder; visit: VisitCollector }) {
   const [version, setVersion] = useState<Version>("naive");
   const [messagesPerSecond, setMessagesPerSecond] = useState(5_000);
   const [running, setRunning] = useState(false);
   // A new key restarts the board and its results whenever a setting changes.
   const run = `${version}-${messagesPerSecond}`;
+  useVisitRun(visit, `${labelOf(VERSIONS, version)}, ${labelOf(RATES, messagesPerSecond)} messages/s`, running);
 
   return (
     <main>

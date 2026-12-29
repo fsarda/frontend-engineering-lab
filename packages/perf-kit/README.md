@@ -24,6 +24,19 @@ const { recorder } = startSession();
 recorder.report(); // { durationMs, metrics: { frame: { count, min, median, p95, max, total }, … } }
 ```
 
+## Visits
+
+Pass the case and its marks to save what each visit measures, for the [panel of case 5](../../apps/05-ui-observability):
+
+```tsx
+const { recorder, visit } = startSession({ app: "02-large-grid", marks: ["commit:grid"] });
+
+// In a component: counts samples towards this version while `running` is on.
+useVisitRun(visit, "Visible rows", running);
+```
+
+Visits use histograms with fixed buckets, so their size does not grow and they can be added up.
+
 ## Limits
 
 - `averageFps(report)` gives frames per second over the whole report. It counts frozen time, which a median of short samples hides.

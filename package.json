@@ -3,16 +3,20 @@
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.28.0",
-  "engines": { "node": ">=22.18" },
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "dev": "pnpm --filter @lab/home dev",
     "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && pnpm --filter \"./apps/*\" build",
     "preview": "vite preview --outDir dist",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "bench": "pnpm --filter @lab/benchmarks bench"
+    "bench": "pnpm --filter @lab/benchmarks bench",
+    "lighthouse": "lhci collect && lhci assert"
   },
   "devDependencies": {
+    "@lhci/cli": "0.18.0",
     "@types/node": "^22.0.0",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",

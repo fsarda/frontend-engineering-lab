@@ -1,5 +1,6 @@
-import { averageFps, longTaskShare, type PerfReport, type Recorder } from "@lab/perf-kit";
-import { Choice, LiveResults } from "@lab/ui";
+import { averageFps, longTaskShare, type PerfReport, type Recorder, type VisitCollector } from "@lab/perf-kit";
+import { useVisitRun } from "@lab/perf-kit/react";
+import { Choice, labelOf, LiveResults } from "@lab/ui";
 import { useState } from "react";
 import { BulkFormat } from "./BulkFormat.tsx";
 import { FormatCostTable } from "./FormatCostTable.tsx";
@@ -27,12 +28,13 @@ const results = (report: PerfReport) => ({
   "Main thread in long tasks": `${longTaskShare(report).toFixed(0)}%`,
 });
 
-export function App({ recorder }: { recorder: Recorder }) {
+export function App({ recorder, visit }: { recorder: Recorder; visit: VisitCollector }) {
   const [formatting, setFormatting] = useState<Formatting>("new");
   const [locale, setLocale] = useState<string>("en-US");
   const [running, setRunning] = useState(false);
   // A new key restarts the table and its results whenever a setting changes.
   const run = `${formatting}-${locale}`;
+  useVisitRun(visit, labelOf(FORMATTING, formatting), running);
 
   return (
     <main>

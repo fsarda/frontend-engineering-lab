@@ -1,0 +1,11 @@
+# An OpenTelemetry collector, Prometheus and Grafana in one container, for local
+# use only: it has no password.
+services:
+  otel-lgtm:
+    image: grafana/otel-lgtm:0.44.0
+    ports:
+      - "127.0.0.1:3000:3000" # Grafana
+      - "127.0.0.1:4318:4318" # OTLP over HTTP
+    volumes:
+      - ./provisioning.yaml:/otel-lgtm/grafana/conf/provisioning/dashboards/lab.yaml:ro
+      - ./ui-observability.json:/etc/lab-dashboards/ui-observability.json:ro

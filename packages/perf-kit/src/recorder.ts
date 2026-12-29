@@ -18,8 +18,12 @@ export interface Recorder {
   reset(): void;
 }
 
-/** Collects samples by metric name and summarizes them on demand. */
-export function createRecorder(): Recorder {
+/**
+ * Collects samples by metric name and summarizes them on demand.
+ *
+ * @param onRecord Also receives every sample. A reset does not affect it.
+ */
+export function createRecorder(onRecord?: (metric: string, value: number) => void): Recorder {
   const samples = new Map<string, number[]>();
   let startedAt = performance.now();
 
@@ -27,6 +31,7 @@ export function createRecorder(): Recorder {
     const values = samples.get(metric);
     if (values) values.push(value);
     else samples.set(metric, [value]);
+    onRecord?.(metric, value);
   }
 
   return {

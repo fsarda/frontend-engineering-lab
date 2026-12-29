@@ -5,10 +5,10 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App.tsx";
 import "./styles.css";
 
-const { recorder } = startSession();
+const { recorder, visit } = startSession({ app: "04-async-races", marks: ["time-to-results"] });
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App recorder={recorder} />
+    <App recorder={recorder} visit={visit} />
   </StrictMode>,
 );

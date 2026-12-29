@@ -1,0 +1,43 @@
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": "dist",
+      "numberOfRuns": 3,
+      "url": [
+        "http://localhost/index.html",
+        "http://localhost/01-stream-bursts/index.html",
+        "http://localhost/02-large-grid/index.html",
+        "http://localhost/03-data-formatting/index.html",
+        "http://localhost/04-async-races/index.html",
+        "http://localhost/05-ui-observability/index.html"
+      ],
+      "settings": { "chromeFlags": "--headless --no-sandbox" }
+    },
+    "assert": {
+      "assertMatrix": [
+        {
+          "matchingUrlPattern": ".*",
+          "assertions": {
+            "categories:accessibility": ["error", { "minScore": 1 }],
+            "cumulative-layout-shift": ["error", { "maxNumericValue": 0.1 }],
+            "resource-summary:total:size": ["error", { "maxNumericValue": 120000 }]
+          }
+        },
+        {
+          "matchingUrlPattern": "^(?!.*/0[23]-).*$",
+          "assertions": {
+            "largest-contentful-paint": ["error", { "maxNumericValue": 2500 }],
+            "total-blocking-time": ["error", { "maxNumericValue": 200 }]
+          }
+        },
+        {
+          "matchingUrlPattern": ".*/03-data-formatting/.*",
+          "assertions": {
+            "largest-contentful-paint": ["error", { "maxNumericValue": 2500 }],
+            "total-blocking-time": ["error", { "maxNumericValue": 1000 }]
+          }
+        }
+      ]
+    }
+  }
+}

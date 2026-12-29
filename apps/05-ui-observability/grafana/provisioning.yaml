@@ -1,0 +1,7 @@
+apiVersion: 1
+
+providers:
+  - name: Frontend engineering lab
+    type: file
+    options:
+      path: /etc/lab-dashboards
