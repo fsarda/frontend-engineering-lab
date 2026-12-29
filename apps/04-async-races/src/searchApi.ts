@@ -1,5 +1,5 @@
+import { createCatalog, type Company } from "@lab/data-sim";
 import type { Recorder } from "@lab/perf-kit";
-import { createCatalog, type Company } from "./catalog.ts";
 
 export interface SearchResults {
   /** The query these results answer. */

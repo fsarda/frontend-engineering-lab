@@ -1,7 +1,7 @@
+import { searchPipeline, toObservable } from "@lab/streams";
 import { startTransition, useEffect, useState } from "react";
 import { Subject } from "rxjs";
-import { NO_RESULTS, type Search, type SearchResults } from "../searchApi.ts";
-import { searchPipeline, toObservable } from "./searchPipeline.ts";
+import { NO_RESULTS, toErrorResults, type Search, type SearchResults } from "../searchApi.ts";
 
 function useRxResults(query: string, search: Search, show: (update: () => void) => void): SearchResults {
   const [queries] = useState(() => new Subject<string>());
@@ -9,7 +9,7 @@ function useRxResults(query: string, search: Search, show: (update: () => void) 
 
   useEffect(() => {
     const subscription = queries
-      .pipe(searchPipeline(toObservable(search)))
+      .pipe(searchPipeline({ search: toObservable(search), empty: NO_RESULTS, toErrorResults }))
       .subscribe((next) => show(() => setResults(next)));
     return () => subscription.unsubscribe();
   }, [queries, search, show]);

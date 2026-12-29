@@ -1,8 +1,21 @@
 import type { Observable } from "rxjs";
 import { TestScheduler } from "rxjs/testing";
 import { expect, test } from "vitest";
-import { NO_RESULTS, type SearchResults } from "../searchApi.ts";
-import { searchPipeline } from "./searchPipeline.ts";
+import { searchPipeline as createPipeline } from "./searchPipeline.ts";
+
+interface SearchResults {
+  query: string;
+  companies: string[];
+  error?: string;
+}
+const NO_RESULTS: SearchResults = { query: "", companies: [] };
+
+const searchPipeline = (search: (query: string) => Observable<SearchResults>) =>
+  createPipeline({
+    search,
+    empty: NO_RESULTS,
+    toErrorResults: (query, error) => ({ query, companies: [], error: (error as Error).message }),
+  });
 
 const a: SearchResults = { query: "a", companies: [] };
 const b: SearchResults = { query: "b", companies: [] };

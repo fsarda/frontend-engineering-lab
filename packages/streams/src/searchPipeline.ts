@@ -10,21 +10,28 @@ import {
   timer,
   type OperatorFunction,
 } from "rxjs";
-import { NO_RESULTS, toErrorResults, type Search, type SearchResults } from "../searchApi.ts";
 
 export const DEBOUNCE_MS = 250;
 const RETRIES = 2;
 const FIRST_RETRY_MS = 200;
 
+interface SearchOptions<T> {
+  search(query: string): Observable<T>;
+  /** Shown for an empty query, without a request. */
+  empty: T;
+  /** Turns a search that failed after its retries into a result. */
+  toErrorResults(query: string, error: unknown): T;
+}
+
 /** Turns what the user types into results, one request at a time. */
-export function searchPipeline(search: (query: string) => Observable<SearchResults>): OperatorFunction<string, SearchResults> {
+export function searchPipeline<T>({ search, empty, toErrorResults }: SearchOptions<T>): OperatorFunction<string, T> {
   return (queries) =>
     queries.pipe(
       debounceTime(DEBOUNCE_MS),
       distinctUntilChanged(),
       switchMap((query) =>
         query === ""
-          ? of(NO_RESULTS)
+          ? of(empty)
           : defer(() => search(query)).pipe(
               retry({ count: RETRIES, delay: (_error, attempt) => timer(FIRST_RETRY_MS * 2 ** (attempt - 1)) }),
               // Inside switchMap, so that a failed search does not end the stream.
@@ -35,7 +42,7 @@ export function searchPipeline(search: (query: string) => Observable<SearchResul
 }
 
 /** Adapts a promise-based search. Unsubscribing cancels the request. */
-export function toObservable(search: Search): (query: string) => Observable<SearchResults> {
+export function toObservable<T>(search: (query: string, signal: AbortSignal) => Promise<T>): (query: string) => Observable<T> {
   return (query) =>
     new Observable((subscriber) => {
       const controller = new AbortController();

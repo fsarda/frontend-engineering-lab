@@ -11,6 +11,7 @@ const CASES: Record<string, string> = {
   "02-large-grid": "Large live grid",
   "03-data-formatting": "Data formatting",
   "04-async-races": "Async races",
+  "06-trading-ticket": "Trading ticket",
 };
 const caseTitle = (app: string) => CASES[app] ?? app;
 

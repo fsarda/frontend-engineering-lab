@@ -1,4 +1,4 @@
-import { createRandom } from "@lab/data-sim";
+import { createRandom } from "./random.ts";
 
 export interface Company {
   id: number;

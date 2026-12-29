@@ -1,0 +1,222 @@
+.controls {
+  align-items: start;
+}
+
+.ticket {
+  --accent: light-dark(var(--color-5), var(--color-4));
+  --on-accent: light-dark(#ffffff, #000000);
+  display: grid;
+  gap: 0.75rem;
+  max-width: 28rem;
+  padding: 1.25rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+}
+
+.ticket p {
+  margin: 0;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+}
+
+.ticket input[type="text"] {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.ticket [aria-invalid="true"] {
+  outline: 2px solid var(--accent);
+}
+
+.field .error {
+  grid-column: 2;
+}
+
+.error {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.error:empty,
+.hint:empty {
+  display: none;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.combobox {
+  position: relative;
+}
+
+/* Over the ticket, so that it does not move while the person types. */
+.combobox ul,
+.combobox .popup:not(:empty) {
+  position: absolute;
+  z-index: 1;
+  top: 2.75rem;
+  right: 0;
+  left: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--accent);
+  background: Canvas;
+  color: CanvasText;
+  list-style: none;
+}
+
+.combobox .popup:not(:empty),
+.combobox li {
+  padding: 0.625rem 0.75rem;
+}
+
+.combobox li {
+  cursor: pointer;
+}
+
+.combobox li:hover {
+  text-decoration: underline;
+}
+
+.combobox [aria-selected="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.selected {
+  min-height: 3rem;
+}
+
+.segments {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.segments legend {
+  padding: 0 0 0.25rem;
+}
+
+.segments label {
+  position: relative;
+  flex: 1;
+  padding: 0.625rem 0.25rem;
+  border: 1px solid var(--accent);
+  text-align: center;
+  cursor: pointer;
+}
+
+.segments label + label {
+  border-left: 0;
+}
+
+.segments input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segments label:has(:checked) {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+.segments label:has(:focus-visible) {
+  outline: 3px solid light-dark(#000000, #ffffff);
+  outline-offset: 2px;
+}
+
+.prices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  border: 1px solid var(--accent);
+  text-align: center;
+}
+
+.prices div {
+  padding: 0.75rem 0.25rem;
+  border-bottom: 4px solid transparent;
+}
+
+.prices [data-active="true"] {
+  border-bottom-color: var(--accent);
+}
+
+.prices dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.prices dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.prices [data-active="false"] dd {
+  font-weight: 400;
+}
+
+.value {
+  min-height: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticket [type="submit"] {
+  padding: 0.75rem;
+}
+
+.ticket [aria-disabled="true"] {
+  opacity: 0.6;
+}
+
+/* Room for a message, so that the page does not jump when one appears. */
+.outcome {
+  min-height: 7.5rem;
+}
+
+.orders {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.orders li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 30rem) {
+  .field {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .field .error {
+    grid-column: 1;
+  }
+}

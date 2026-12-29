@@ -17,13 +17,17 @@ export function createPacer(messagesPerSecond: number, startedAt: number): (now:
   };
 }
 
-/** Returns a function that moves the price of a random instrument by up to 0.1%. */
-export function createPriceWalk(instruments: readonly Instrument[], seed: number): () => Instrument {
+/** Returns a function that moves the price of a random instrument by up to `maxMove`. */
+export function createPriceWalk(
+  instruments: readonly Instrument[],
+  seed: number,
+  maxMove = 0.001,
+): () => Instrument {
   const random = createRandom(seed);
   const prices = instruments.map(({ price }) => price);
   return () => {
     const index = Math.floor(random() * instruments.length);
-    const price = Math.max(0.01, prices[index]! * (1 + (random() - 0.5) * 0.002));
+    const price = Math.max(0.01, prices[index]! * (1 + (random() - 0.5) * 2 * maxMove));
     prices[index] = price;
     return { id: instruments[index]!.id, price: Math.round(price * 100) / 100 };
   };

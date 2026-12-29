@@ -7,6 +7,7 @@
   "dependencies": {
     "@lab/data-sim": "workspace:*",
     "@lab/perf-kit": "workspace:*",
+    "@lab/streams": "workspace:*",
     "@lab/ui": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:",

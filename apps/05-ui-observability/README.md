@@ -1,6 +1,6 @@
 # 5. UI observability
 
-A panel that adds up what cases 1 to 4 measured while someone used them, and can send it to OpenTelemetry and Grafana.
+A panel that adds up what the other cases measured while someone used them, and can send it to OpenTelemetry and Grafana.
 
 ![Grafana dashboard with Web Vitals, frames per second and blocked time for each case and version](../../docs/images/05-grafana.png)
 

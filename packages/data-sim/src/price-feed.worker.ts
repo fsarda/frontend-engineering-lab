@@ -4,7 +4,7 @@ import { createPacer, createPriceWalk } from "./ticks.ts";
 const INTERVAL_MS = 4;
 
 self.addEventListener("message", ({ data }: MessageEvent<Required<PriceFeedOptions>>) => {
-  const nextPrice = createPriceWalk(data.instruments, data.seed);
+  const nextPrice = createPriceWalk(data.instruments, data.seed, data.maxMove);
   const messagesDue = createPacer(data.messagesPerSecond, performance.now());
 
   setInterval(() => {

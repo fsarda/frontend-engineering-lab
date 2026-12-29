@@ -1,0 +1,44 @@
+import { useState } from "react";
+import type { Quote } from "./market.ts";
+import { checkForm, type FormErrors, type Order, type OrderForm } from "./orders.ts";
+
+const EMPTY: OrderForm = { stock: undefined, side: undefined, type: "market", quantity: "", price: "" };
+
+export type OrderFormState = ReturnType<typeof useOrderForm>;
+
+export function useOrderForm() {
+  const [form, setForm] = useState(EMPTY);
+  const [searchText, setSearchText] = useState("");
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [failedChecks, setFailedChecks] = useState(0);
+
+  return {
+    form,
+    errors,
+    /** Grows each time that `check` finds something to correct. */
+    failedChecks,
+    searchText,
+    setSearchText,
+    change(changes: Partial<OrderForm>) {
+      setForm((current) => ({ ...current, ...changes }));
+      // An error goes away as soon as its field changes, and comes back only on sending.
+      setErrors((current) => {
+        const remaining = { ...current };
+        for (const field of Object.keys(changes)) delete remaining[field as keyof FormErrors];
+        if (changes.type || changes.side) delete remaining.price;
+        return remaining;
+      });
+    },
+    /** Returns the order, or shows what is missing. */
+    check(quote: Quote | undefined): Omit<Order, "id"> | undefined {
+      const { errors, order } = checkForm(form, quote);
+      setErrors(errors ?? {});
+      if (errors) setFailedChecks((count) => count + 1);
+      return order;
+    },
+    /** Keeps the stock and side, so that another order is quick but never an accidental copy. */
+    clearQuantity() {
+      setForm((current) => ({ ...current, quantity: "" }));
+    },
+  };
+}

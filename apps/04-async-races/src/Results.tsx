@@ -1,5 +1,5 @@
 import { memo, useLayoutEffect } from "react";
-import type { Company } from "./catalog.ts";
+import type { Company } from "@lab/data-sim";
 import type { SearchMonitor } from "./SearchMonitor.ts";
 import type { Search, SearchResults } from "./searchApi.ts";
 
