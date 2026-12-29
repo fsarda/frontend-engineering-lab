@@ -2,12 +2,29 @@
   color-scheme: light dark;
   --muted: light-dark(#595959, #a6a6a6);
   --line: light-dark(#d9d9d9, #404040);
-  font-family: system-ui, sans-serif;
+  font-family: monospace, system-ui, sans-serif;
   line-height: 1.5;
+
+  --space-indigo: hsla(233, 24%, 19%, 1);
+  --white: hsla(0, 0%, 99%, 1);
+  --bubblegum-pink: hsla(346, 91%, 65%, 1);
+  --old-gold: hsla(252, 78%, 72%);
+  --pearl-aqua: hsla(173, 55%, 74%, 1);
+  --color-1: var(--space-indigo);
+  --color-2: var(--pearl-aqua);
+  --color-3: var(--pearl-aqua);
+  --color-4: var(--bubblegum-pink);
+  --color-5: var(--bubblegum-pink);
+  --color-8: var(--old-gold);
+  --color-9: var(--old-gold);
+  --color-10: var(--old-gold);
+  
 }
 
 body {
   margin: 0;
+  background-color: light-dark(var(--color-3), var(--color-1));
+  color: light-dark(#000000, #ffffff);
 }
 
 main {
@@ -16,14 +33,24 @@ main {
   padding: 3rem 1.25rem 5rem;
 }
 
+h1 {
+  border: 1px dashed var(--color-4);
+  padding: 0.5rem;
+}
+
 h1,
 h2,
 h3 {
   line-height: 1.2;
+  color: light-dark(var(--color-5), var(--color-4));
 }
 
 h2 {
   margin-top: 3rem;
+}
+
+a {
+  color: light-dark(var(--color-8), var(--color-8));
 }
 
 .controls {
@@ -99,4 +126,7 @@ th:first-child {
   font-size: 1.75rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+}
+.cases a {
+  color: light-dark(var(--color-4), var(--color-4));
 }
