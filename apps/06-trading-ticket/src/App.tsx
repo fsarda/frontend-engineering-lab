@@ -36,7 +36,7 @@ const results = ({ metrics }: PerfReport) => ({
 });
 
 export function App({ recorder, visit }: { recorder: Recorder; visit: VisitCollector }) {
-  const [version, setVersion] = useState<Version>("naive");
+  const [version, setVersion] = useState<Version>("optimized");
   const [messagesPerSecond, setMessagesPerSecond] = useState(100);
   const [behavior, setBehavior] = useState<Behavior>("normal");
   useVisitRun(visit, `${labelOf(VERSIONS, version)}, ${labelOf(RATES, messagesPerSecond)} prices/s`, true);
@@ -52,8 +52,8 @@ export function App({ recorder, visit }: { recorder: Recorder; visit: VisitColle
         page. <a href={SOURCE_URL}>How it works, and results</a>
       </p>
       <p>
-        Search for “copper” and send an order. Then make the broker fail and send it again: the naive version can place
-        it twice.
+        Search for “copper” and send an order. Then try the naive version: its prices change too fast to read, and when
+        the broker does not answer, it can place an order twice.
       </p>
 
       <div className="controls">

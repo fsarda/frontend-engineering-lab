@@ -1,8 +1,8 @@
 import { asyncScheduler, throttleTime, type Observable } from "rxjs";
 import type { Quote } from "./market.ts";
 
-/** Four prices a second: about as fast as people can read them. */
-export const PRICE_REFRESH_MS = 250;
+/** The shortest time a price stays on screen, so that people can read it before it changes. */
+export const PRICE_REFRESH_MS = 500;
 
 /**
  * The price on screen, kept outside React so that only the components that
@@ -19,7 +19,12 @@ export class QuoteStore {
     return () => void this.#listeners.delete(listener);
   };
 
-  /** Shows these prices until the returned function is called. */
+  /**
+   * Shows these prices until the returned function is called.
+   *
+   * It does not use `debounceTime`, which waits for a pause: a busy stock never
+   * has one, so its price would never change.
+   */
   follow(quotes: Observable<Quote>): () => void {
     this.#set(undefined);
     const subscription = quotes

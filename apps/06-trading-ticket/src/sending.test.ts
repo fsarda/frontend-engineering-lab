@@ -4,7 +4,7 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import type { Quote } from "./market.ts";
 import { OrderService, type Behavior } from "./orderService.ts";
 import type { Order } from "./orders.ts";
-import { QuoteStore } from "./QuoteStore.ts";
+import { PRICE_REFRESH_MS, QuoteStore } from "./QuoteStore.ts";
 import { sendOrders, type SendState } from "./sendOrders.ts";
 
 const stock = { symbol: "A1", name: "A", price: 100 };
@@ -85,4 +85,19 @@ test("shows prices at a readable rate, and always the last one", () => {
   for (let ask = 1; ask <= 50; ask += 1) quotes.next({ bid: 0, ask });
   vi.advanceTimersByTime(1_000);
   expect(shown).toEqual([1, 50]);
+});
+
+test("keeps each price on screen for the whole interval while others arrive", () => {
+  const quotes = new Subject<Quote>();
+  const store = new QuoteStore();
+  const changes: number[] = [];
+  store.subscribe(() => changes.push(Date.now()));
+  store.follow(quotes);
+  for (let ask = 1; ask <= 500; ask += 1) {
+    quotes.next({ bid: 0, ask });
+    vi.advanceTimersByTime(10);
+  }
+  const gaps = changes.slice(1).map((time, index) => time - changes[index]!);
+  expect(gaps.length).toBeGreaterThan(5);
+  expect(Math.min(...gaps)).toBeGreaterThanOrEqual(PRICE_REFRESH_MS);
 });
