@@ -20,7 +20,7 @@ export function App({ recorder }: { recorder: Recorder }) {
         <h2 id="cases">Cases</h2>
         <ol className="cases">
           {cases.map(({ slug, title, problem, ready }) => (
-            <li key={slug}>
+            <li key={slug} className="case">
               <h3>{ready ? <a href={`./${slug}/`}>{title}</a> : title}</h3>
               <p>{problem}</p>
               {!ready && <p className="status">Planned</p>}
