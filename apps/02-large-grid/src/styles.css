@@ -1,0 +1,31 @@
+.grid {
+  height: 30rem;
+  overflow: auto;
+  border: 1px solid var(--line);
+}
+
+.grid table {
+  /* Column widths do not depend on the rows, which change while scrolling. */
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.grid thead th {
+  position: sticky;
+  top: 0;
+  background: Canvas;
+}
+
+.grid tr:not(.spacer) > * {
+  /* GridTable relies on this height. */
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 0.5rem;
+  white-space: nowrap;
+}
+
+.grid .spacer td {
+  padding: 0;
+  border: 0;
+}

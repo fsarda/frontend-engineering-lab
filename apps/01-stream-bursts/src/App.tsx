@@ -1,9 +1,8 @@
 import { createInstruments } from "@lab/data-sim";
-import type { Recorder } from "@lab/perf-kit";
+import { averageFps, longTaskShare, samplesPerSecond, type PerfReport, type Recorder } from "@lab/perf-kit";
 import { CommitProfiler } from "@lab/perf-kit/react";
-import { Choice } from "@lab/ui";
+import { Choice, LiveResults } from "@lab/ui";
 import { useState } from "react";
-import { LiveResults } from "./LiveResults.tsx";
 import { PriceBoard } from "./PriceBoard.tsx";
 import { usePrices, type Version } from "./usePrices.ts";
 
@@ -14,6 +13,13 @@ const VERSIONS = [
 ] as const;
 const RATES = [1_000, 5_000, 10_000].map((value) => ({ value, label: value.toLocaleString("en") }));
 const instruments = createInstruments(300);
+
+const results = (report: PerfReport) => ({
+  "Frames per second": averageFps(report).toFixed(0),
+  "React commits per second": samplesPerSecond(report, "commit:board").toFixed(0),
+  "Main thread in long tasks": `${longTaskShare(report).toFixed(0)}%`,
+  "Data to DOM, median": `${(report.metrics["data-to-dom"]?.median ?? 0).toFixed(0)} ms`,
+});
 
 function LiveBoard(props: Omit<Parameters<typeof usePrices>[0], "instruments">) {
   return <PriceBoard prices={usePrices({ instruments, ...props })} />;
@@ -58,7 +64,7 @@ export function App({ recorder }: { recorder: Recorder }) {
         </label>
       </div>
 
-      <LiveResults key={`results-${run}`} recorder={recorder} running={running} />
+      <LiveResults key={`results-${run}`} recorder={recorder} running={running} results={results} />
 
       <h2>Prices</h2>
       <CommitProfiler id="board" recorder={recorder}>

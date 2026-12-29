@@ -1,8 +1,8 @@
 import { priceFeed, type Instrument, type PriceTick } from "@lab/data-sim";
 import type { Recorder } from "@lab/perf-kit";
+import { conflateByKey } from "@lab/streams";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { conflateByKey } from "./conflate.ts";
 
 export type Version = "naive" | "optimized";
 export type Prices = ReadonlyMap<string, number>;

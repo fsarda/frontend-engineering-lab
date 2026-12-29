@@ -59,9 +59,39 @@ importers:
       '@lab/perf-kit':
         specifier: workspace:*
         version: link:../../packages/perf-kit
+      '@lab/streams':
+        specifier: workspace:*
+        version: link:../../packages/streams
       '@lab/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+      rxjs:
+        specifier: 'catalog:'
+        version: 7.8.2
+
+  apps/02-large-grid:
+    dependencies:
+      '@lab/data-sim':
+        specifier: workspace:*
+        version: link:../../packages/data-sim
+      '@lab/perf-kit':
+        specifier: workspace:*
+        version: link:../../packages/perf-kit
+      '@lab/streams':
+        specifier: workspace:*
+        version: link:../../packages/streams
+      '@lab/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      '@tanstack/react-virtual':
+        specifier: ^3.15.5
+        version: 3.15.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -119,6 +149,12 @@ importers:
       web-vitals:
         specifier: ^6.2.3
         version: 6.2.3
+
+  packages/streams:
+    dependencies:
+      rxjs:
+        specifier: 'catalog:'
+        version: 7.8.2
 
   packages/ui:
     dependencies:
@@ -250,6 +286,15 @@ packages:
 
   '@rolldown/pluginutils@1.1.2':
     resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
+
+  '@tanstack/react-virtual@3.15.5':
+    resolution: {integrity: sha512-MA5ddFZ8Ln6A5cx8s/mfqZ9+/4vAk5iS5jXf4JgcjXzzGddENpjcCFKe775VdXI6uEyLiB5u4L9Ot//ELtneIg==}
+    peerDependencies:
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+
+  '@tanstack/virtual-core@3.22.3':
+    resolution: {integrity: sha512-Xi9ArHnCkaOvHJPKZ88Lh+l2qxRVx9ehFQzIR81qx9+apyUDT/4HnxMqf1Q0w5bgSzvqpTVppJ6A6ey2+sODgQ==}
 
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
@@ -888,6 +933,14 @@ snapshots:
     optional: true
 
   '@rolldown/pluginutils@1.1.2': {}
+
+  '@tanstack/react-virtual@3.15.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@tanstack/virtual-core': 3.22.3
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+
+  '@tanstack/virtual-core@3.22.3': {}
 
   '@types/chai@5.2.3':
     dependencies:

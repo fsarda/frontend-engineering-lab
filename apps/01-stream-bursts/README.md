@@ -16,7 +16,7 @@ On a slow device (simulated here with 4x CPU throttling), the page stutters from
 
 Do the per-message work outside React, and make it as small as possible.
 
-[`conflateByKey`](src/conflate.ts) keeps the latest price per instrument in a mutable `Map` and releases it once per animation frame (`auditTime` with `animationFrameScheduler`). React then gets one update per frame, with only the prices that changed.
+[`conflateByKey`](../../packages/streams/src/conflate.ts) keeps the latest price per instrument in a mutable `Map` and releases it once per animation frame (`auditTime` with `animationFrameScheduler`). React then gets one update per frame, with only the prices that changed.
 
 Two details matter:
 

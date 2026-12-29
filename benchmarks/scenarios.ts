@@ -1,24 +1,21 @@
-import { averageFps, type PerfReport } from "@lab/perf-kit";
+import { averageFps, longTaskShare, samplesPerSecond, type PerfReport } from "@lab/perf-kit";
 import type { Page } from "playwright";
 
 export interface Scenario {
   name: string;
   /** Path of the built app inside `dist/`. */
   path: string;
-  /** Puts the page in the state to measure. */
+  /** Chooses the settings to measure. Runs at full CPU speed. */
   setup(page: Page): Promise<void>;
+  /** Starts the work to measure. Runs with the CPU throttled. */
+  start(page: Page): Promise<void>;
   /** Metrics that must be present, so a broken page fails instead of reporting zeros. */
   expects: string[];
   /** The figures to publish, calculated from the report of one run. */
   results: Record<string, (report: PerfReport) => number>;
 }
 
-const perSecond = (metric: string) => (report: PerfReport) =>
-  ((report.metrics[metric]?.count ?? 0) * 1000) / report.durationMs;
-
-/** No long tasks is a valid result, so a missing metric counts as zero. */
-const longTaskShare = (report: PerfReport) =>
-  ((report.metrics["long-task"]?.total ?? 0) * 100) / report.durationMs;
+const startFeed = (page: Page) => page.getByRole("button", { name: "Start feed" }).click();
 
 function streamBursts(version: "Naive" | "Optimized", rate: string): Scenario {
   return {
@@ -27,15 +24,37 @@ function streamBursts(version: "Naive" | "Optimized", rate: string): Scenario {
     async setup(page) {
       await page.getByRole("radio", { name: version }).check();
       await page.getByRole("radio", { name: rate, exact: true }).check();
-      await page.getByRole("button", { name: "Start feed" }).click();
     },
+    start: startFeed,
     expects: ["frame", "commit:board", "data-to-dom"],
     results: {
       "average fps": averageFps,
       "p95 frame (ms)": ({ metrics }) => metrics.frame!.p95,
       "long tasks (% of time)": longTaskShare,
-      "commits per second": perSecond("commit:board"),
+      "commits per second": (report) => samplesPerSecond(report, "commit:board"),
       "median data-to-dom (ms)": ({ metrics }) => metrics["data-to-dom"]!.median,
+    },
+  };
+}
+
+function largeGrid(name: string, rows: string, updates: string): Scenario {
+  return {
+    name: `large-grid-${name}`,
+    path: "/02-large-grid/",
+    async setup(page) {
+      await page.getByRole("radio", { name: rows }).check();
+      await page.getByRole("radio", { name: updates, exact: true }).check();
+    },
+    start: startFeed,
+    expects: ["frame", "commit:grid", "rows-rendered"],
+    results: {
+      "average fps": averageFps,
+      "p95 frame (ms)": ({ metrics }) => metrics.frame!.p95,
+      "long tasks (% of time)": longTaskShare,
+      "median commit (ms)": ({ metrics }) => metrics["commit:grid"]!.median,
+      "median rows rendered per commit": ({ metrics }) => metrics["rows-rendered"]!.median,
+      "DOM elements": ({ metrics }) => metrics["dom-elements"]!.median,
+      "JS heap (MB)": ({ metrics }) => metrics["heap-mb"]!.median,
     },
   };
 }
@@ -46,7 +65,9 @@ export const scenarios: Scenario[] = [
     path: "/",
     async setup(page) {
       await page.getByLabel("Messages per second").selectOption("10000");
-      await page.getByRole("button", { name: "Start feed" }).click();
+    },
+    async start(page) {
+      await startFeed(page);
       await page.getByRole("button", { name: "Block for 300 ms" }).click();
     },
     expects: ["frame", "long-task", "delivery", "commit:toolkit-check"],
@@ -56,4 +77,10 @@ export const scenarios: Scenario[] = [
     streamBursts("Naive", rate),
     streamBursts("Optimized", rate),
   ]),
+  largeGrid("all-root", "All rows", "Root state"),
+  largeGrid("all-memo", "All rows", "Root state and memo"),
+  largeGrid("all-subscriptions", "All rows", "Subscription per row"),
+  largeGrid("visible-root", "Visible rows", "Root state"),
+  largeGrid("visible-memo", "Visible rows", "Root state and memo"),
+  largeGrid("visible-subscriptions", "Visible rows", "Subscription per row"),
 ];
