@@ -1,0 +1,23 @@
+.search {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+
+.mismatch {
+  font-weight: 600;
+  text-decoration: underline wavy;
+}
+
+.companies {
+  height: 20rem;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--line);
+  list-style: none;
+}
+
+.companies li {
+  padding: 0.25rem 0.5rem;
+}

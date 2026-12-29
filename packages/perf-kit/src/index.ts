@@ -1,4 +1,5 @@
 export { averageFps, startFrameMeter } from "./fps.ts";
+export { MIN_INTERACTION_MS, observeInteractions } from "./interactions.ts";
 export { observeMainThread, observeWebVitals } from "./observers.ts";
 export { mountOverlay } from "./overlay.ts";
 export { longTaskShare, samplesPerSecond } from "./rates.ts";

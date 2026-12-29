@@ -6,6 +6,7 @@ Shared measurement for every case, so results can be compared.
 | --- | --- | --- |
 | `frame` | `requestAnimationFrame` | ms between frames |
 | `long-task`, `long-animation-frame` | `PerformanceObserver` | ms |
+| `interaction` | Event Timing API | ms from input to paint, if 16 or more |
 | `commit:<id>` | React `<Profiler>` | ms per commit |
 | `INP`, `LCP`, `CLS` | `web-vitals` | ms, ms, score |
 | your own | `recorder.measureSince(name, start)` | ms |
