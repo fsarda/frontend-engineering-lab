@@ -20,7 +20,7 @@ This holds: in the naive version, the search for "copper" ended with the wrong r
 | [Effect with abort](src/versions/useAbortSearch.ts) | Cancels the previous request in the effect's cleanup |
 | [`useTransition`](src/versions/useTransitionSearch.ts) | Searches inside an async `startTransition` |
 | [`useDeferredValue`](src/versions/useDeferredSearch.ts) | Reads the results of the deferred query with `use` and `<Suspense>` |
-| [RxJS](src/versions/searchPipeline.ts) | `debounceTime`, `distinctUntilChanged` and `switchMap`, with retries |
+| [RxJS](../../packages/streams/src/searchPipeline.ts) | `debounceTime`, `distinctUntilChanged` and `switchMap`, with retries |
 | [RxJS and transition](src/versions/useRxSearch.ts) | The same, and shows the results in a transition |
 
 ## Result

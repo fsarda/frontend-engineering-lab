@@ -137,6 +137,9 @@ importers:
       '@lab/perf-kit':
         specifier: workspace:*
         version: link:../../packages/perf-kit
+      '@lab/streams':
+        specifier: workspace:*
+        version: link:../../packages/streams
       '@lab/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -167,6 +170,30 @@ importers:
       react-dom:
         specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
+
+  apps/06-trading-ticket:
+    dependencies:
+      '@lab/data-sim':
+        specifier: workspace:*
+        version: link:../../packages/data-sim
+      '@lab/perf-kit':
+        specifier: workspace:*
+        version: link:../../packages/perf-kit
+      '@lab/streams':
+        specifier: workspace:*
+        version: link:../../packages/streams
+      '@lab/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+      rxjs:
+        specifier: 'catalog:'
+        version: 7.8.2
 
   apps/home:
     dependencies:

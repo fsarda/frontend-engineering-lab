@@ -125,6 +125,73 @@ function asyncRace(name: string, label: string): Scenario {
   };
 }
 
+/** Typing and prices, at the same time. */
+function ticketTyping(version: "Naive" | "Optimized", rate: string): Scenario {
+  return {
+    name: `trading-ticket-typing-${version.toLowerCase()}-${rate.replace(",", "")}`,
+    path: "/06-trading-ticket/",
+    async setup(page) {
+      await page.getByRole("radio", { name: version }).check();
+      await page.getByRole("radio", { name: rate, exact: true }).check();
+      await fillTicket(page);
+      await page.evaluate(() => window.__PERF__!.reset());
+    },
+    async start(page) {
+      const quantity = page.getByLabel("Quantity");
+      for (let round = 0; round < 3; round += 1) {
+        await quantity.fill("");
+        await quantity.pressSequentially("123456", { delay: 120 });
+      }
+    },
+    expects: ["frame", "commit:ticket", "price-on-screen"],
+    results: {
+      "average fps": averageFps,
+      "commits per second": (report) => samplesPerSecond(report, "commit:ticket"),
+      "rendering (ms per second)": ({ metrics, durationMs }) => (metrics["commit:ticket"]!.total * 1000) / durationMs,
+      "a price stays on screen (ms)": medianOf("price-on-screen"),
+      "slowest key press (ms)": ({ metrics }) => metrics.interaction?.max ?? 0,
+    },
+  };
+}
+
+/** One person who wants one order, and presses again when nothing seems to happen. */
+function ticketSending(version: "Naive" | "Optimized", broker: string): Scenario {
+  return {
+    name: `trading-ticket-sending-${version.toLowerCase()}-${broker.toLowerCase().replaceAll(" ", "-")}`,
+    path: "/06-trading-ticket/",
+    async setup(page) {
+      await page.getByRole("radio", { name: version }).check();
+      await page.getByRole("radio", { name: broker }).check();
+      await fillTicket(page);
+      await page.getByLabel("Quantity").fill("100");
+      await page.evaluate(() => window.__PERF__!.reset());
+    },
+    async start(page) {
+      const send = page.locator(".ticket [type=submit]");
+      if (broker === "Works") await send.dblclick();
+      else await send.click();
+      if (broker === "Does not answer") {
+        await page.waitForTimeout(4_000);
+        // The naive button still says that it is sending, but it works.
+        await send.click({ force: true });
+      }
+      await page.waitForTimeout(1_500);
+    },
+    expects: ["frame"],
+    results: { "orders placed": ({ metrics }) => metrics["order-placed"]?.count ?? 0 },
+  };
+}
+
+async function fillTicket(page: Page) {
+  await page.getByRole("combobox", { name: "Stock" }).fill("northern copper");
+  await page.getByRole("option").first().click();
+  // The radio is under its label, which receives the click.
+  await page.getByRole("radio", { name: "Buy" }).check({ force: true });
+  await page.getByText("€").first().waitFor();
+}
+
+const TICKET_VERSIONS = ["Naive", "Optimized"] as const;
+
 const FORMAT_COSTS = ["Currency", "Percent", "Compact currency", "Time"].flatMap((value) =>
   ["new", "toLocaleString", "cached"].map((method) => `format:${value}:${method}`),
 );
@@ -195,4 +262,8 @@ export const scenarios: Scenario[] = [
     expects: MEASURING_COSTS,
     results: Object.fromEntries(MEASURING_COSTS.map((metric) => [metric, medianOf(metric)])),
   },
+  ...["100", "1,000"].flatMap((rate) => TICKET_VERSIONS.map((version) => ticketTyping(version, rate))),
+  ...["Works", "Price jumps", "Does not answer"].flatMap((broker) =>
+    TICKET_VERSIONS.map((version) => ticketSending(version, broker)),
+  ),
 ];

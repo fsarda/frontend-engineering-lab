@@ -9,7 +9,8 @@
         "http://localhost/02-large-grid/index.html",
         "http://localhost/03-data-formatting/index.html",
         "http://localhost/04-async-races/index.html",
-        "http://localhost/05-ui-observability/index.html"
+        "http://localhost/05-ui-observability/index.html",
+        "http://localhost/06-trading-ticket/index.html"
       ],
       "settings": { "chromeFlags": "--headless --no-sandbox" }
     },

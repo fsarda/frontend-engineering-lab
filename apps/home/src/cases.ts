@@ -37,4 +37,10 @@ export const cases: Case[] = [
     problem: "Nobody knows how the UI performs on real users' devices.",
     ready: true,
   },
+  {
+    slug: "06-trading-ticket",
+    title: "Trading ticket",
+    problem: "Prices change while people decide, and a slow answer can place an order twice.",
+    ready: true,
+  },
 ];
