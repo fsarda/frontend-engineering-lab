@@ -126,6 +126,27 @@ importers:
         specifier: 'catalog:'
         version: 7.8.2
 
+  apps/04-async-races:
+    dependencies:
+      '@lab/data-sim':
+        specifier: workspace:*
+        version: link:../../packages/data-sim
+      '@lab/perf-kit':
+        specifier: workspace:*
+        version: link:../../packages/perf-kit
+      '@lab/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+      rxjs:
+        specifier: 'catalog:'
+        version: 7.8.2
+
   apps/home:
     dependencies:
       '@lab/data-sim':

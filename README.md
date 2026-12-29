@@ -9,7 +9,7 @@ Common frontend performance problems, each solved twice (naive and optimized) an
 | [1. Stream bursts](apps/01-stream-bursts) | Thousands of messages per second freeze the UI | From 6 to 26 FPS at 10,000 messages/s, with 4x CPU throttling |
 | [2. Large live grid](apps/02-large-grid) | 10,000 rows re-render on every update | From 1.4 to 60 FPS, with 4x CPU throttling |
 | [3. Data formatting](apps/03-data-formatting) | Formatting thousands of values per second | From 4 to 16 FPS, with 4x CPU throttling; each value about 40 to 75 times cheaper |
-| [4. Async races](apps/04-async-races) | Stale results and wasted requests | Planned |
+| [4. Async races](apps/04-async-races) | Stale results and wasted requests | From 20 requests and wrong results to 2 requests and right ones |
 | [5. UI observability](apps/05-ui-observability) | No data on how the UI performs for real users | Planned |
 
 Each case README covers the problem, the hypothesis, the measurement, the solution, and the result with its trade-offs.

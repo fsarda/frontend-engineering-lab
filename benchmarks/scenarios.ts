@@ -97,6 +97,34 @@ function bulkFormatting(name: string, button: string): Scenario {
   };
 }
 
+function asyncRace(name: string, label: string): Scenario {
+  return {
+    name: `async-races-${name}`,
+    path: "/04-async-races/",
+    async setup(page) {
+      await page.getByRole("radio", { name: label, exact: true }).check();
+    },
+    async start(page) {
+      const box = page.getByRole("textbox", { name: "Company" });
+      // Short: every response arrives after the last key press.
+      await box.pressSequentially("copper", { delay: 120 });
+      await page.waitForTimeout(2_500);
+      await box.fill("");
+      // Long: responses arrive, and render, while typing.
+      await box.pressSequentially("northern copper", { delay: 120 });
+    },
+    expects: ["request", "wrong-when-settled", "time-to-results"],
+    results: {
+      "requests sent": ({ metrics }) => metrics.request!.count,
+      "old results over new": ({ metrics }) => metrics["out-of-order"]?.count ?? 0,
+      "searches that end wrong (of 2)": ({ metrics }) => metrics["wrong-when-settled"]!.total,
+      "median time to results (ms)": medianOf("time-to-results"),
+      // 0 means that every key press took less than 16 ms.
+      "slowest key press (ms)": ({ metrics }) => metrics.interaction?.max ?? 0,
+    },
+  };
+}
+
 const FORMAT_COSTS = ["Currency", "Percent", "Compact currency", "Time"].flatMap((value) =>
   ["new", "toLocaleString", "cached"].map((method) => `format:${value}:${method}`),
 );
@@ -140,4 +168,10 @@ export const scenarios: Scenario[] = [
     expects: FORMAT_COSTS,
     results: Object.fromEntries(FORMAT_COSTS.map((metric) => [`${metric} (µs)`, medianOf(metric)])),
   },
+  asyncRace("effect", "Naive effect"),
+  asyncRace("abort", "Effect with abort"),
+  asyncRace("transition", "useTransition"),
+  asyncRace("deferred", "useDeferredValue"),
+  asyncRace("rxjs", "RxJS"),
+  asyncRace("rxjs-transition", "RxJS and transition"),
 ];

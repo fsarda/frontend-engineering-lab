@@ -29,7 +29,7 @@ export const cases: Case[] = [
     slug: "04-async-races",
     title: "Async races",
     problem: "An autocomplete shows stale results and sends more requests than it needs.",
-    ready: false,
+    ready: true,
   },
   {
     slug: "05-ui-observability",

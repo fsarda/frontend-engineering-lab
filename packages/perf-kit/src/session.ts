@@ -1,4 +1,5 @@
 import { startFrameMeter } from "./fps.ts";
+import { observeInteractions } from "./interactions.ts";
 import { observeMainThread, observeWebVitals } from "./observers.ts";
 import { mountOverlay } from "./overlay.ts";
 import { createRecorder, type Recorder } from "./recorder.ts";
@@ -24,6 +25,7 @@ export function startSession(): PerfSession {
     onFps: (fps) => overlay.setFps(fps),
   });
   const stopMainThread = observeMainThread(recorder);
+  const stopInteractions = observeInteractions(recorder);
   observeWebVitals(recorder);
   window.__PERF__ = recorder;
 
@@ -32,6 +34,7 @@ export function startSession(): PerfSession {
     stop() {
       stopFrames();
       stopMainThread();
+      stopInteractions();
       overlay.remove();
       delete window.__PERF__;
     },

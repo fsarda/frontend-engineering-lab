@@ -1,0 +1,2744 @@
+[
+  {
+    "scenario": "async-races-effect",
+    "date": "2026-12-29T19:41:02.872Z",
+    "environment": {
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+      "browser": "159.0.8154.112",
+      "cpuThrottle": 4,
+      "runs": 5,
+      "durationMs": 2500
+    },
+    "results": {
+      "requests sent": 20,
+      "old results over new": 6,
+      "searches that end wrong (of 2)": 1,
+      "median time to results (ms)": 189.39999999999418,
+      "slowest key press (ms)": 120
+    },
+    "reports": [
+      {
+        "durationMs": 8104,
+        "metrics": {
+          "frame": {
+            "count": 423,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.800000000000182,
+            "max": 183.29999999999995,
+            "total": 8116.3
+          },
+          "request": {
+            "count": 20,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 20
+          },
+          "LCP": {
+            "count": 1,
+            "min": 92,
+            "median": 92,
+            "p95": 92,
+            "max": 92,
+            "total": 92
+          },
+          "interaction": {
+            "count": 58,
+            "min": 16,
+            "median": 16,
+            "p95": 56,
+            "max": 64,
+            "total": 1360
+          },
+          "long-task": {
+            "count": 11,
+            "min": 52,
+            "median": 77,
+            "p95": 113,
+            "max": 113,
+            "total": 870
+          },
+          "time-to-results": {
+            "count": 2,
+            "min": 158.39999999999418,
+            "median": 189.75,
+            "p95": 221.10000000000582,
+            "max": 221.10000000000582,
+            "total": 379.5
+          },
+          "out-of-order": {
+            "count": 6,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 6
+          },
+          "long-animation-frame": {
+            "count": 12,
+            "min": 53.29999999998836,
+            "median": 80.69999999999709,
+            "p95": 179.5,
+            "max": 179.5,
+            "total": 1254.5999999999476
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0.5,
+            "p95": 1,
+            "max": 1,
+            "total": 1
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.357936859130859,
+            "median": 4.357936859130859,
+            "p95": 4.357936859130859,
+            "max": 4.357936859130859,
+            "total": 4.357936859130859
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      },
+      {
+        "durationMs": 8393.799999999988,
+        "metrics": {
+          "frame": {
+            "count": 422,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.799999999999997,
+            "max": 216.70000000000005,
+            "total": 8399.634
+          },
+          "request": {
+            "count": 20,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 20
+          },
+          "interaction": {
+            "count": 56,
+            "min": 16,
+            "median": 24,
+            "p95": 144,
+            "max": 200,
+            "total": 1896
+          },
+          "LCP": {
+            "count": 1,
+            "min": 68,
+            "median": 68,
+            "p95": 68,
+            "max": 68,
+            "total": 68
+          },
+          "long-task": {
+            "count": 14,
+            "min": 51,
+            "median": 93.5,
+            "p95": 134,
+            "max": 134,
+            "total": 1255
+          },
+          "out-of-order": {
+            "count": 5,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 5
+          },
+          "long-animation-frame": {
+            "count": 10,
+            "min": 65.10000000000582,
+            "median": 146.59999999999127,
+            "p95": 223.39999999999418,
+            "max": 223.39999999999418,
+            "total": 1434.0999999999476
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0.5,
+            "p95": 1,
+            "max": 1,
+            "total": 1
+          },
+          "time-to-results": {
+            "count": 1,
+            "min": 164.70000000001164,
+            "median": 164.70000000001164,
+            "p95": 164.70000000001164,
+            "max": 164.70000000001164,
+            "total": 164.70000000001164
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.370952606201172,
+            "median": 4.370952606201172,
+            "p95": 4.370952606201172,
+            "max": 4.370952606201172,
+            "total": 4.370952606201172
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      },
+      {
+        "durationMs": 8199.300000000017,
+        "metrics": {
+          "frame": {
+            "count": 434,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.800000000000182,
+            "max": 149.89999999999964,
+            "total": 8199.7
+          },
+          "request": {
+            "count": 20,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 20
+          },
+          "LCP": {
+            "count": 1,
+            "min": 76,
+            "median": 76,
+            "p95": 76,
+            "max": 76,
+            "total": 76
+          },
+          "interaction": {
+            "count": 59,
+            "min": 16,
+            "median": 16,
+            "p95": 168,
+            "max": 168,
+            "total": 1736
+          },
+          "long-task": {
+            "count": 11,
+            "min": 51,
+            "median": 69,
+            "p95": 128,
+            "max": 128,
+            "total": 831
+          },
+          "time-to-results": {
+            "count": 2,
+            "min": 159.90000000002328,
+            "median": 192.45000000001164,
+            "p95": 225,
+            "max": 225,
+            "total": 384.9000000000233
+          },
+          "out-of-order": {
+            "count": 6,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 6
+          },
+          "long-animation-frame": {
+            "count": 11,
+            "min": 57.79999999998836,
+            "median": 105,
+            "p95": 159.20000000001164,
+            "max": 159.20000000001164,
+            "total": 1177.2000000000407
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0.5,
+            "p95": 1,
+            "max": 1,
+            "total": 1
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.360095977783203,
+            "median": 4.360095977783203,
+            "p95": 4.360095977783203,
+            "max": 4.360095977783203,
+            "total": 4.360095977783203
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      },
+      {
+        "durationMs": 8211.800000000047,
+        "metrics": {
+          "frame": {
+            "count": 434,
+            "min": 16.599999999999454,
+            "median": 16.699999999999818,
+            "p95": 16.800000000000182,
+            "max": 133.40000000000055,
+            "total": 8199.599999999999
+          },
+          "request": {
+            "count": 20,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 20
+          },
+          "LCP": {
+            "count": 1,
+            "min": 72,
+            "median": 72,
+            "p95": 72,
+            "max": 72,
+            "total": 72
+          },
+          "interaction": {
+            "count": 57,
+            "min": 16,
+            "median": 16,
+            "p95": 112,
+            "max": 120,
+            "total": 1552
+          },
+          "long-task": {
+            "count": 13,
+            "min": 51,
+            "median": 59,
+            "p95": 92,
+            "max": 92,
+            "total": 871
+          },
+          "time-to-results": {
+            "count": 2,
+            "min": 159.29999999998836,
+            "median": 189.39999999999418,
+            "p95": 219.5,
+            "max": 219.5,
+            "total": 378.79999999998836
+          },
+          "out-of-order": {
+            "count": 7,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 7
+          },
+          "long-animation-frame": {
+            "count": 11,
+            "min": 75,
+            "median": 106.70000000001164,
+            "p95": 147.79999999998836,
+            "max": 147.79999999998836,
+            "total": 1154.399999999965
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0.5,
+            "p95": 1,
+            "max": 1,
+            "total": 1
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.364952087402344,
+            "median": 4.364952087402344,
+            "p95": 4.364952087402344,
+            "max": 4.364952087402344,
+            "total": 4.364952087402344
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      },
+      {
+        "durationMs": 7991.5,
+        "metrics": {
+          "frame": {
+            "count": 442,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.799999999999955,
+            "max": 116.70000000000005,
+            "total": 7999.668000000001
+          },
+          "request": {
+            "count": 20,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 20
+          },
+          "LCP": {
+            "count": 1,
+            "min": 60,
+            "median": 60,
+            "p95": 60,
+            "max": 60,
+            "total": 60
+          },
+          "interaction": {
+            "count": 48,
+            "min": 16,
+            "median": 16,
+            "p95": 32,
+            "max": 64,
+            "total": 1024
+          },
+          "long-task": {
+            "count": 5,
+            "min": 52,
+            "median": 73,
+            "p95": 74,
+            "max": 74,
+            "total": 328
+          },
+          "time-to-results": {
+            "count": 3,
+            "min": 35.79999999998836,
+            "median": 157.5,
+            "p95": 196.20000000001164,
+            "max": 196.20000000001164,
+            "total": 389.5
+          },
+          "long-animation-frame": {
+            "count": 12,
+            "min": 56.59999999997672,
+            "median": 73.85000000000582,
+            "p95": 127.09999999997672,
+            "max": 127.09999999997672,
+            "total": 960.1999999998952
+          },
+          "out-of-order": {
+            "count": 6,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 6
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0.5,
+            "p95": 1,
+            "max": 1,
+            "total": 1
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.4278564453125,
+            "median": 4.4278564453125,
+            "p95": 4.4278564453125,
+            "max": 4.4278564453125,
+            "total": 4.4278564453125
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      }
+    ]
+  },
+  {
+    "scenario": "async-races-abort",
+    "date": "2026-12-29T19:41:43.286Z",
+    "environment": {
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+      "browser": "159.0.8154.112",
+      "cpuThrottle": 4,
+      "runs": 5,
+      "durationMs": 2500
+    },
+    "results": {
+      "requests sent": 20,
+      "old results over new": 0,
+      "searches that end wrong (of 2)": 0,
+      "median time to results (ms)": 174.59999999997672,
+      "slowest key press (ms)": 32
+    },
+    "reports": [
+      {
+        "durationMs": 7892.200000000012,
+        "metrics": {
+          "frame": {
+            "count": 462,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.700000000000728,
+            "max": 116.70000000000005,
+            "total": 7899.700000000001
+          },
+          "LCP": {
+            "count": 1,
+            "min": 60,
+            "median": 60,
+            "p95": 60,
+            "max": 60,
+            "total": 60
+          },
+          "request": {
+            "count": 20,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 20
+          },
+          "interaction": {
+            "count": 59,
+            "min": 16,
+            "median": 16,
+            "p95": 24,
+            "max": 40,
+            "total": 1008
+          },
+          "cancelled": {
+            "count": 17,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 17
+          },
+          "time-to-results": {
+            "count": 3,
+            "min": 61.800000000046566,
+            "median": 179,
+            "p95": 247.09999999997672,
+            "max": 247.09999999997672,
+            "total": 487.9000000000233
+          },
+          "long-task": {
+            "count": 3,
+            "min": 53,
+            "median": 78,
+            "p95": 89,
+            "max": 89,
+            "total": 220
+          },
+          "long-animation-frame": {
+            "count": 2,
+            "min": 116.59999999997672,
+            "median": 125.69999999998254,
+            "p95": 134.79999999998836,
+            "max": 134.79999999998836,
+            "total": 251.39999999996508
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.600685119628906,
+            "median": 4.600685119628906,
+            "p95": 4.600685119628906,
+            "max": 4.600685119628906,
+            "total": 4.600685119628906
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      },
+      {
+        "durationMs": 7881.599999999977,
+        "metrics": {
+          "frame": {
+            "count": 460,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.799999999999272,
+            "max": 133.29999999999995,
+            "total": 7883
+          },
+          "LCP": {
+            "count": 1,
+            "min": 68,
+            "median": 68,
+            "p95": 68,
+            "max": 68,
+            "total": 68
+          },
+          "request": {
+            "count": 20,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 20
+          },
+          "interaction": {
+            "count": 58,
+            "min": 16,
+            "median": 16,
+            "p95": 32,
+            "max": 40,
+            "total": 1056
+          },
+          "cancelled": {
+            "count": 17,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 17
+          },
+          "time-to-results": {
+            "count": 3,
+            "min": 68.79999999998836,
+            "median": 173,
+            "p95": 247.10000000003492,
+            "max": 247.10000000003492,
+            "total": 488.9000000000233
+          },
+          "long-task": {
+            "count": 3,
+            "min": 53,
+            "median": 80,
+            "p95": 89,
+            "max": 89,
+            "total": 222
+          },
+          "long-animation-frame": {
+            "count": 2,
+            "min": 125.79999999998836,
+            "median": 133.14999999999418,
+            "p95": 140.5,
+            "max": 140.5,
+            "total": 266.29999999998836
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.604618072509766,
+            "median": 4.604618072509766,
+            "p95": 4.604618072509766,
+            "max": 4.604618072509766,
+            "total": 4.604618072509766
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      },
+      {
+        "durationMs": 7911.200000000012,
+        "metrics": {
+          "frame": {
+            "count": 462,
+            "min": 16.599999999999454,
+            "median": 16.699999999999818,
+            "p95": 16.700000000000728,
+            "max": 183.29999999999995,
+            "total": 7916.399999999998
+          },
+          "LCP": {
+            "count": 1,
+            "min": 68,
+            "median": 68,
+            "p95": 68,
+            "max": 68,
+            "total": 68
+          },
+          "request": {
+            "count": 20,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 20
+          },
+          "interaction": {
+            "count": 57,
+            "min": 16,
+            "median": 16,
+            "p95": 24,
+            "max": 32,
+            "total": 1072
+          },
+          "cancelled": {
+            "count": 17,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 17
+          },
+          "time-to-results": {
+            "count": 3,
+            "min": 53.5,
+            "median": 174.59999999997672,
+            "p95": 294.70000000001164,
+            "max": 294.70000000001164,
+            "total": 522.7999999999884
+          },
+          "long-task": {
+            "count": 3,
+            "min": 56,
+            "median": 60,
+            "p95": 136,
+            "max": 136,
+            "total": 252
+          },
+          "long-animation-frame": {
+            "count": 2,
+            "min": 88.90000000002328,
+            "median": 140.35000000000582,
+            "p95": 191.79999999998836,
+            "max": 191.79999999998836,
+            "total": 280.70000000001164
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.604869842529297,
+            "median": 4.604869842529297,
+            "p95": 4.604869842529297,
+            "max": 4.604869842529297,
+            "total": 4.604869842529297
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      },
+      {
+        "durationMs": 7881.700000000012,
+        "metrics": {
+          "frame": {
+            "count": 460,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.80000000000001,
+            "max": 183.30000000000007,
+            "total": 7882.999999999996
+          },
+          "LCP": {
+            "count": 1,
+            "min": 68,
+            "median": 68,
+            "p95": 68,
+            "max": 68,
+            "total": 68
+          },
+          "request": {
+            "count": 20,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 20
+          },
+          "interaction": {
+            "count": 50,
+            "min": 16,
+            "median": 16,
+            "p95": 24,
+            "max": 32,
+            "total": 968
+          },
+          "cancelled": {
+            "count": 17,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 17
+          },
+          "time-to-results": {
+            "count": 3,
+            "min": 54.800000000046566,
+            "median": 173.90000000002328,
+            "p95": 282,
+            "max": 282,
+            "total": 510.70000000006985
+          },
+          "long-task": {
+            "count": 2,
+            "min": 85,
+            "median": 103.5,
+            "p95": 122,
+            "max": 122,
+            "total": 207
+          },
+          "long-animation-frame": {
+            "count": 2,
+            "min": 82.39999999996508,
+            "median": 138.69999999998254,
+            "p95": 195,
+            "max": 195,
+            "total": 277.3999999999651
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.603992462158203,
+            "median": 4.603992462158203,
+            "p95": 4.603992462158203,
+            "max": 4.603992462158203,
+            "total": 4.603992462158203
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      },
+      {
+        "durationMs": 7948.100000000035,
+        "metrics": {
+          "frame": {
+            "count": 461,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.799999999999727,
+            "max": 166.69999999999993,
+            "total": 7949.699999999996
+          },
+          "LCP": {
+            "count": 1,
+            "min": 76,
+            "median": 76,
+            "p95": 76,
+            "max": 76,
+            "total": 76
+          },
+          "interaction": {
+            "count": 62,
+            "min": 16,
+            "median": 16,
+            "p95": 24,
+            "max": 24,
+            "total": 1128
+          },
+          "request": {
+            "count": 20,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 20
+          },
+          "cancelled": {
+            "count": 17,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 17
+          },
+          "time-to-results": {
+            "count": 3,
+            "min": 60.20000000001164,
+            "median": 179.09999999997672,
+            "p95": 271.4000000000233,
+            "max": 271.4000000000233,
+            "total": 510.70000000001164
+          },
+          "long-task": {
+            "count": 3,
+            "min": 65,
+            "median": 85,
+            "p95": 110,
+            "max": 110,
+            "total": 260
+          },
+          "long-animation-frame": {
+            "count": 2,
+            "min": 102,
+            "median": 142.89999999999418,
+            "p95": 183.79999999998836,
+            "max": 183.79999999998836,
+            "total": 285.79999999998836
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.6011199951171875,
+            "median": 4.6011199951171875,
+            "p95": 4.6011199951171875,
+            "max": 4.6011199951171875,
+            "total": 4.6011199951171875
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      }
+    ]
+  },
+  {
+    "scenario": "async-races-transition",
+    "date": "2026-12-29T19:42:23.585Z",
+    "environment": {
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+      "browser": "159.0.8154.112",
+      "cpuThrottle": 4,
+      "runs": 5,
+      "durationMs": 2500
+    },
+    "results": {
+      "requests sent": 20,
+      "old results over new": 0,
+      "searches that end wrong (of 2)": 1,
+      "median time to results (ms)": 180.80000000004657,
+      "slowest key press (ms)": 32
+    },
+    "reports": [
+      {
+        "durationMs": 7897.099999999977,
+        "metrics": {
+          "frame": {
+            "count": 466,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.700000000000728,
+            "max": 83.40000000000009,
+            "total": 7899.699999999995
+          },
+          "LCP": {
+            "count": 1,
+            "min": 72,
+            "median": 72,
+            "p95": 72,
+            "max": 72,
+            "total": 72
+          },
+          "request": {
+            "count": 20,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 20
+          },
+          "interaction": {
+            "count": 58,
+            "min": 16,
+            "median": 16,
+            "p95": 24,
+            "max": 24,
+            "total": 1008
+          },
+          "long-task": {
+            "count": 3,
+            "min": 53,
+            "median": 57,
+            "p95": 78,
+            "max": 78,
+            "total": 188
+          },
+          "long-animation-frame": {
+            "count": 3,
+            "min": 57.70000000001164,
+            "median": 75,
+            "p95": 94.29999999998836,
+            "max": 94.29999999998836,
+            "total": 227
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0.5,
+            "p95": 1,
+            "max": 1,
+            "total": 1
+          },
+          "time-to-results": {
+            "count": 1,
+            "min": 180.80000000004657,
+            "median": 180.80000000004657,
+            "p95": 180.80000000004657,
+            "max": 180.80000000004657,
+            "total": 180.80000000004657
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.6627197265625,
+            "median": 4.6627197265625,
+            "p95": 4.6627197265625,
+            "max": 4.6627197265625,
+            "total": 4.6627197265625
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      },
+      {
+        "durationMs": 7916.099999999977,
+        "metrics": {
+          "frame": {
+            "count": 468,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.700000000000728,
+            "max": 83.19999999999982,
+            "total": 7916.300000000002
+          },
+          "LCP": {
+            "count": 1,
+            "min": 68,
+            "median": 68,
+            "p95": 68,
+            "max": 68,
+            "total": 68
+          },
+          "request": {
+            "count": 20,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 20
+          },
+          "interaction": {
+            "count": 63,
+            "min": 16,
+            "median": 16,
+            "p95": 24,
+            "max": 40,
+            "total": 1192
+          },
+          "long-task": {
+            "count": 2,
+            "min": 58,
+            "median": 70,
+            "p95": 82,
+            "max": 82,
+            "total": 140
+          },
+          "long-animation-frame": {
+            "count": 2,
+            "min": 69.19999999995343,
+            "median": 83.54999999998836,
+            "p95": 97.90000000002328,
+            "max": 97.90000000002328,
+            "total": 167.09999999997672
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0.5,
+            "p95": 1,
+            "max": 1,
+            "total": 1
+          },
+          "time-to-results": {
+            "count": 1,
+            "min": 180.89999999996508,
+            "median": 180.89999999996508,
+            "p95": 180.89999999996508,
+            "max": 180.89999999996508,
+            "total": 180.89999999996508
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.668708801269531,
+            "median": 4.668708801269531,
+            "p95": 4.668708801269531,
+            "max": 4.668708801269531,
+            "total": 4.668708801269531
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      },
+      {
+        "durationMs": 7914.699999999953,
+        "metrics": {
+          "frame": {
+            "count": 468,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.799999999999955,
+            "max": 83.29999999999927,
+            "total": 7916.300000000001
+          },
+          "LCP": {
+            "count": 1,
+            "min": 72,
+            "median": 72,
+            "p95": 72,
+            "max": 72,
+            "total": 72
+          },
+          "request": {
+            "count": 20,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 20
+          },
+          "interaction": {
+            "count": 53,
+            "min": 16,
+            "median": 16,
+            "p95": 40,
+            "max": 56,
+            "total": 1032
+          },
+          "long-task": {
+            "count": 2,
+            "min": 57,
+            "median": 77,
+            "p95": 97,
+            "max": 97,
+            "total": 154
+          },
+          "long-animation-frame": {
+            "count": 2,
+            "min": 71.70000000001164,
+            "median": 86.89999999999418,
+            "p95": 102.09999999997672,
+            "max": 102.09999999997672,
+            "total": 173.79999999998836
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0.5,
+            "p95": 1,
+            "max": 1,
+            "total": 1
+          },
+          "time-to-results": {
+            "count": 1,
+            "min": 173.90000000002328,
+            "median": 173.90000000002328,
+            "p95": 173.90000000002328,
+            "max": 173.90000000002328,
+            "total": 173.90000000002328
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.666240692138672,
+            "median": 4.666240692138672,
+            "p95": 4.666240692138672,
+            "max": 4.666240692138672,
+            "total": 4.666240692138672
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      },
+      {
+        "durationMs": 7821.700000000012,
+        "metrics": {
+          "frame": {
+            "count": 466,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.700000000000728,
+            "max": 66.59999999999991,
+            "total": 7816.399999999994
+          },
+          "LCP": {
+            "count": 1,
+            "min": 60,
+            "median": 60,
+            "p95": 60,
+            "max": 60,
+            "total": 60
+          },
+          "request": {
+            "count": 20,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 20
+          },
+          "interaction": {
+            "count": 40,
+            "min": 16,
+            "median": 16,
+            "p95": 24,
+            "max": 32,
+            "total": 728
+          },
+          "long-task": {
+            "count": 1,
+            "min": 57,
+            "median": 57,
+            "p95": 57,
+            "max": 57,
+            "total": 57
+          },
+          "long-animation-frame": {
+            "count": 1,
+            "min": 77.69999999995343,
+            "median": 77.69999999995343,
+            "p95": 77.69999999995343,
+            "max": 77.69999999995343,
+            "total": 77.69999999995343
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0.5,
+            "p95": 1,
+            "max": 1,
+            "total": 1
+          },
+          "time-to-results": {
+            "count": 1,
+            "min": 157.19999999995343,
+            "median": 157.19999999995343,
+            "p95": 157.19999999995343,
+            "max": 157.19999999995343,
+            "total": 157.19999999995343
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.549530029296875,
+            "median": 4.549530029296875,
+            "p95": 4.549530029296875,
+            "max": 4.549530029296875,
+            "total": 4.549530029296875
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      },
+      {
+        "durationMs": 7869.799999999988,
+        "metrics": {
+          "frame": {
+            "count": 466,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.799999999999272,
+            "max": 66.70000000000005,
+            "total": 7866.399999999999
+          },
+          "LCP": {
+            "count": 1,
+            "min": 64,
+            "median": 64,
+            "p95": 64,
+            "max": 64,
+            "total": 64
+          },
+          "request": {
+            "count": 20,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 20
+          },
+          "interaction": {
+            "count": 56,
+            "min": 16,
+            "median": 16,
+            "p95": 24,
+            "max": 24,
+            "total": 1008
+          },
+          "long-task": {
+            "count": 2,
+            "min": 55,
+            "median": 56,
+            "p95": 57,
+            "max": 57,
+            "total": 112
+          },
+          "long-animation-frame": {
+            "count": 2,
+            "min": 68.09999999997672,
+            "median": 73.5,
+            "p95": 78.90000000002328,
+            "max": 78.90000000002328,
+            "total": 147
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0.5,
+            "p95": 1,
+            "max": 1,
+            "total": 1
+          },
+          "time-to-results": {
+            "count": 1,
+            "min": 181.90000000002328,
+            "median": 181.90000000002328,
+            "p95": 181.90000000002328,
+            "max": 181.90000000002328,
+            "total": 181.90000000002328
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.6664886474609375,
+            "median": 4.6664886474609375,
+            "p95": 4.6664886474609375,
+            "max": 4.6664886474609375,
+            "total": 4.6664886474609375
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      }
+    ]
+  },
+  {
+    "scenario": "async-races-deferred",
+    "date": "2026-12-29T19:43:03.908Z",
+    "environment": {
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+      "browser": "159.0.8154.112",
+      "cpuThrottle": 4,
+      "runs": 5,
+      "durationMs": 2500
+    },
+    "results": {
+      "requests sent": 20,
+      "old results over new": 0,
+      "searches that end wrong (of 2)": 0,
+      "median time to results (ms)": 194.30000000004657,
+      "slowest key press (ms)": 32
+    },
+    "reports": [
+      {
+        "durationMs": 7898,
+        "metrics": {
+          "frame": {
+            "count": 463,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.700000000000728,
+            "max": 83.39999999999964,
+            "total": 7899.799999999997
+          },
+          "LCP": {
+            "count": 1,
+            "min": 60,
+            "median": 60,
+            "p95": 60,
+            "max": 60,
+            "total": 60
+          },
+          "request": {
+            "count": 20,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 20
+          },
+          "interaction": {
+            "count": 56,
+            "min": 16,
+            "median": 16,
+            "p95": 48,
+            "max": 48,
+            "total": 1032
+          },
+          "long-animation-frame": {
+            "count": 3,
+            "min": 53.899999999965075,
+            "median": 92.89999999996508,
+            "p95": 101.70000000001164,
+            "max": 101.70000000001164,
+            "total": 248.4999999999418
+          },
+          "time-to-results": {
+            "count": 3,
+            "min": 85.40000000002328,
+            "median": 207.59999999997672,
+            "p95": 310.5,
+            "max": 310.5,
+            "total": 603.5
+          },
+          "long-task": {
+            "count": 2,
+            "min": 78,
+            "median": 78.5,
+            "p95": 79,
+            "max": 79,
+            "total": 157
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.773319244384766,
+            "median": 4.773319244384766,
+            "p95": 4.773319244384766,
+            "max": 4.773319244384766,
+            "total": 4.773319244384766
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      },
+      {
+        "durationMs": 7867.200000000012,
+        "metrics": {
+          "frame": {
+            "count": 466,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.799999999999727,
+            "max": 66.69999999999982,
+            "total": 7866.399999999999
+          },
+          "LCP": {
+            "count": 1,
+            "min": 64,
+            "median": 64,
+            "p95": 64,
+            "max": 64,
+            "total": 64
+          },
+          "interaction": {
+            "count": 54,
+            "min": 16,
+            "median": 16,
+            "p95": 24,
+            "max": 24,
+            "total": 952
+          },
+          "request": {
+            "count": 20,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 20
+          },
+          "time-to-results": {
+            "count": 3,
+            "min": 81.79999999998836,
+            "median": 194,
+            "p95": 264.5,
+            "max": 264.5,
+            "total": 540.2999999999884
+          },
+          "long-task": {
+            "count": 2,
+            "min": 50,
+            "median": 51.5,
+            "p95": 53,
+            "max": 53,
+            "total": 103
+          },
+          "long-animation-frame": {
+            "count": 2,
+            "min": 59,
+            "median": 67.04999999998836,
+            "p95": 75.09999999997672,
+            "max": 75.09999999997672,
+            "total": 134.09999999997672
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.784236907958984,
+            "median": 4.784236907958984,
+            "p95": 4.784236907958984,
+            "max": 4.784236907958984,
+            "total": 4.784236907958984
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      },
+      {
+        "durationMs": 7892.5,
+        "metrics": {
+          "frame": {
+            "count": 468,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.700000000000728,
+            "max": 66.79999999999995,
+            "total": 7899.599999999997
+          },
+          "LCP": {
+            "count": 1,
+            "min": 60,
+            "median": 60,
+            "p95": 60,
+            "max": 60,
+            "total": 60
+          },
+          "interaction": {
+            "count": 55,
+            "min": 16,
+            "median": 16,
+            "p95": 24,
+            "max": 32,
+            "total": 1024
+          },
+          "request": {
+            "count": 20,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 20
+          },
+          "long-task": {
+            "count": 2,
+            "min": 50,
+            "median": 51.5,
+            "p95": 53,
+            "max": 53,
+            "total": 103
+          },
+          "long-animation-frame": {
+            "count": 3,
+            "min": 59,
+            "median": 65.79999999998836,
+            "p95": 86.5,
+            "max": 86.5,
+            "total": 211.29999999998836
+          },
+          "time-to-results": {
+            "count": 3,
+            "min": 78.60000000003492,
+            "median": 196.40000000002328,
+            "p95": 301.3999999999651,
+            "max": 301.3999999999651,
+            "total": 576.4000000000233
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.781364440917969,
+            "median": 4.781364440917969,
+            "p95": 4.781364440917969,
+            "max": 4.781364440917969,
+            "total": 4.781364440917969
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      },
+      {
+        "durationMs": 7871.200000000012,
+        "metrics": {
+          "frame": {
+            "count": 465,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.799999999999727,
+            "max": 83.20000000000005,
+            "total": 7866.299999999996
+          },
+          "LCP": {
+            "count": 1,
+            "min": 68,
+            "median": 68,
+            "p95": 68,
+            "max": 68,
+            "total": 68
+          },
+          "interaction": {
+            "count": 49,
+            "min": 16,
+            "median": 16,
+            "p95": 24,
+            "max": 24,
+            "total": 872
+          },
+          "request": {
+            "count": 20,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 20
+          },
+          "time-to-results": {
+            "count": 3,
+            "min": 77,
+            "median": 184.30000000004657,
+            "p95": 279.70000000001164,
+            "max": 279.70000000001164,
+            "total": 541.0000000000582
+          },
+          "long-task": {
+            "count": 1,
+            "min": 77,
+            "median": 77,
+            "p95": 77,
+            "max": 77,
+            "total": 77
+          },
+          "long-animation-frame": {
+            "count": 2,
+            "min": 68.70000000001164,
+            "median": 77.79999999998836,
+            "p95": 86.89999999996508,
+            "max": 86.89999999996508,
+            "total": 155.59999999997672
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.783863067626953,
+            "median": 4.783863067626953,
+            "p95": 4.783863067626953,
+            "max": 4.783863067626953,
+            "total": 4.783863067626953
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      },
+      {
+        "durationMs": 7913,
+        "metrics": {
+          "frame": {
+            "count": 468,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.700000000000728,
+            "max": 66.70000000000005,
+            "total": 7916.300000000002
+          },
+          "LCP": {
+            "count": 1,
+            "min": 72,
+            "median": 72,
+            "p95": 72,
+            "max": 72,
+            "total": 72
+          },
+          "interaction": {
+            "count": 61,
+            "min": 16,
+            "median": 16,
+            "p95": 24,
+            "max": 32,
+            "total": 1152
+          },
+          "request": {
+            "count": 20,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 20
+          },
+          "time-to-results": {
+            "count": 3,
+            "min": 79.09999999997672,
+            "median": 194.30000000004657,
+            "p95": 283.6000000000349,
+            "max": 283.6000000000349,
+            "total": 557.0000000000582
+          },
+          "long-task": {
+            "count": 2,
+            "min": 55,
+            "median": 57.5,
+            "p95": 60,
+            "max": 60,
+            "total": 115
+          },
+          "long-animation-frame": {
+            "count": 2,
+            "min": 62.79999999998836,
+            "median": 71.54999999998836,
+            "p95": 80.29999999998836,
+            "max": 80.29999999998836,
+            "total": 143.09999999997672
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.780517578125,
+            "median": 4.780517578125,
+            "p95": 4.780517578125,
+            "max": 4.780517578125,
+            "total": 4.780517578125
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      }
+    ]
+  },
+  {
+    "scenario": "async-races-rxjs",
+    "date": "2026-12-29T19:43:44.126Z",
+    "environment": {
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+      "browser": "159.0.8154.112",
+      "cpuThrottle": 4,
+      "runs": 5,
+      "durationMs": 2500
+    },
+    "results": {
+      "requests sent": 2,
+      "old results over new": 0,
+      "searches that end wrong (of 2)": 0,
+      "median time to results (ms)": 482.94999999998254,
+      "slowest key press (ms)": 24
+    },
+    "reports": [
+      {
+        "durationMs": 7846.900000000023,
+        "metrics": {
+          "frame": {
+            "count": 460,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.700000000000728,
+            "max": 150,
+            "total": 7849.699999999995
+          },
+          "LCP": {
+            "count": 1,
+            "min": 64,
+            "median": 64,
+            "p95": 64,
+            "max": 64,
+            "total": 64
+          },
+          "interaction": {
+            "count": 60,
+            "min": 16,
+            "median": 16,
+            "p95": 24,
+            "max": 24,
+            "total": 1152
+          },
+          "request": {
+            "count": 3,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 3
+          },
+          "time-to-results": {
+            "count": 2,
+            "min": 429.79999999998836,
+            "median": 482.94999999998254,
+            "p95": 536.0999999999767,
+            "max": 536.0999999999767,
+            "total": 965.8999999999651
+          },
+          "long-task": {
+            "count": 3,
+            "min": 52,
+            "median": 53,
+            "p95": 118,
+            "max": 118,
+            "total": 223
+          },
+          "long-animation-frame": {
+            "count": 2,
+            "min": 84.39999999996508,
+            "median": 123.7499999999709,
+            "p95": 163.09999999997672,
+            "max": 163.09999999997672,
+            "total": 247.4999999999418
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.843086242675781,
+            "median": 4.843086242675781,
+            "p95": 4.843086242675781,
+            "max": 4.843086242675781,
+            "total": 4.843086242675781
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      },
+      {
+        "durationMs": 7828.200000000012,
+        "metrics": {
+          "frame": {
+            "count": 457,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.700000000000728,
+            "max": 233.29999999999995,
+            "total": 7833.000000000002
+          },
+          "LCP": {
+            "count": 1,
+            "min": 80,
+            "median": 80,
+            "p95": 80,
+            "max": 80,
+            "total": 80
+          },
+          "interaction": {
+            "count": 58,
+            "min": 16,
+            "median": 16,
+            "p95": 24,
+            "max": 24,
+            "total": 1048
+          },
+          "request": {
+            "count": 2,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 2
+          },
+          "time-to-results": {
+            "count": 2,
+            "min": 439.0999999999767,
+            "median": 491.3999999999942,
+            "p95": 543.7000000000116,
+            "max": 543.7000000000116,
+            "total": 982.7999999999884
+          },
+          "long-task": {
+            "count": 2,
+            "min": 102,
+            "median": 117,
+            "p95": 132,
+            "max": 132,
+            "total": 234
+          },
+          "long-animation-frame": {
+            "count": 1,
+            "min": 226.5,
+            "median": 226.5,
+            "p95": 226.5,
+            "max": 226.5,
+            "total": 226.5
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.638355255126953,
+            "median": 4.638355255126953,
+            "p95": 4.638355255126953,
+            "max": 4.638355255126953,
+            "total": 4.638355255126953
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      },
+      {
+        "durationMs": 7855.199999999953,
+        "metrics": {
+          "frame": {
+            "count": 464,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.700000000000728,
+            "max": 133.39999999999986,
+            "total": 7849.699999999997
+          },
+          "LCP": {
+            "count": 1,
+            "min": 56,
+            "median": 56,
+            "p95": 56,
+            "max": 56,
+            "total": 56
+          },
+          "interaction": {
+            "count": 62,
+            "min": 16,
+            "median": 16,
+            "p95": 24,
+            "max": 24,
+            "total": 1176
+          },
+          "request": {
+            "count": 2,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 2
+          },
+          "time-to-results": {
+            "count": 2,
+            "min": 427.0999999999767,
+            "median": 463.25,
+            "p95": 499.4000000000233,
+            "max": 499.4000000000233,
+            "total": 926.5
+          },
+          "long-task": {
+            "count": 2,
+            "min": 54,
+            "median": 70.5,
+            "p95": 87,
+            "max": 87,
+            "total": 141
+          },
+          "long-animation-frame": {
+            "count": 1,
+            "min": 140.5,
+            "median": 140.5,
+            "p95": 140.5,
+            "max": 140.5,
+            "total": 140.5
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.655323028564453,
+            "median": 4.655323028564453,
+            "p95": 4.655323028564453,
+            "max": 4.655323028564453,
+            "total": 4.655323028564453
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      },
+      {
+        "durationMs": 7894.700000000012,
+        "metrics": {
+          "frame": {
+            "count": 458,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.700000000000728,
+            "max": 150,
+            "total": 7899.699999999999
+          },
+          "LCP": {
+            "count": 1,
+            "min": 76,
+            "median": 76,
+            "p95": 76,
+            "max": 76,
+            "total": 76
+          },
+          "interaction": {
+            "count": 62,
+            "min": 16,
+            "median": 16,
+            "p95": 24,
+            "max": 56,
+            "total": 1264
+          },
+          "request": {
+            "count": 3,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 3
+          },
+          "time-to-results": {
+            "count": 2,
+            "min": 428.9000000000233,
+            "median": 469.9000000000233,
+            "p95": 510.9000000000233,
+            "max": 510.9000000000233,
+            "total": 939.8000000000466
+          },
+          "long-task": {
+            "count": 4,
+            "min": 55,
+            "median": 68.5,
+            "p95": 95,
+            "max": 95,
+            "total": 287
+          },
+          "long-animation-frame": {
+            "count": 2,
+            "min": 130,
+            "median": 139.89999999999418,
+            "p95": 149.79999999998836,
+            "max": 149.79999999998836,
+            "total": 279.79999999998836
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.8419189453125,
+            "median": 4.8419189453125,
+            "p95": 4.8419189453125,
+            "max": 4.8419189453125,
+            "total": 4.8419189453125
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      },
+      {
+        "durationMs": 7880.799999999988,
+        "metrics": {
+          "frame": {
+            "count": 462,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.799999999999727,
+            "max": 183.29999999999995,
+            "total": 7883
+          },
+          "LCP": {
+            "count": 1,
+            "min": 88,
+            "median": 88,
+            "p95": 88,
+            "max": 88,
+            "total": 88
+          },
+          "interaction": {
+            "count": 67,
+            "min": 16,
+            "median": 16,
+            "p95": 24,
+            "max": 32,
+            "total": 1216
+          },
+          "request": {
+            "count": 2,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 2
+          },
+          "time-to-results": {
+            "count": 2,
+            "min": 445.4000000000233,
+            "median": 487.45000000001164,
+            "p95": 529.5,
+            "max": 529.5,
+            "total": 974.9000000000233
+          },
+          "long-task": {
+            "count": 2,
+            "min": 75,
+            "median": 94.5,
+            "p95": 114,
+            "max": 114,
+            "total": 189
+          },
+          "long-animation-frame": {
+            "count": 1,
+            "min": 186.19999999995343,
+            "median": 186.19999999995343,
+            "p95": 186.19999999995343,
+            "max": 186.19999999995343,
+            "total": 186.19999999995343
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.6494903564453125,
+            "median": 4.6494903564453125,
+            "p95": 4.6494903564453125,
+            "max": 4.6494903564453125,
+            "total": 4.6494903564453125
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      }
+    ]
+  },
+  {
+    "scenario": "async-races-rxjs-transition",
+    "date": "2026-12-29T19:44:24.263Z",
+    "environment": {
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+      "browser": "159.0.8154.112",
+      "cpuThrottle": 4,
+      "runs": 5,
+      "durationMs": 2500
+    },
+    "results": {
+      "requests sent": 2,
+      "old results over new": 0,
+      "searches that end wrong (of 2)": 0,
+      "median time to results (ms)": 476.8500000000058,
+      "slowest key press (ms)": 32
+    },
+    "reports": [
+      {
+        "durationMs": 7870.299999999988,
+        "metrics": {
+          "frame": {
+            "count": 466,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.700000000000728,
+            "max": 83.29999999999995,
+            "total": 7866.399999999997
+          },
+          "LCP": {
+            "count": 1,
+            "min": 64,
+            "median": 64,
+            "p95": 64,
+            "max": 64,
+            "total": 64
+          },
+          "interaction": {
+            "count": 64,
+            "min": 16,
+            "median": 16,
+            "p95": 24,
+            "max": 40,
+            "total": 1224
+          },
+          "request": {
+            "count": 2,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 2
+          },
+          "long-task": {
+            "count": 2,
+            "min": 51,
+            "median": 61,
+            "p95": 71,
+            "max": 71,
+            "total": 122
+          },
+          "long-animation-frame": {
+            "count": 2,
+            "min": 52.70000000001164,
+            "median": 71.45000000001164,
+            "p95": 90.20000000001164,
+            "max": 90.20000000001164,
+            "total": 142.90000000002328
+          },
+          "time-to-results": {
+            "count": 2,
+            "min": 431.29999999998836,
+            "median": 490.20000000001164,
+            "p95": 549.1000000000349,
+            "max": 549.1000000000349,
+            "total": 980.4000000000233
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.687736511230469,
+            "median": 4.687736511230469,
+            "p95": 4.687736511230469,
+            "max": 4.687736511230469,
+            "total": 4.687736511230469
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      },
+      {
+        "durationMs": 7907.5,
+        "metrics": {
+          "frame": {
+            "count": 466,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.800000000000182,
+            "max": 100.10000000000036,
+            "total": 7899.699999999997
+          },
+          "LCP": {
+            "count": 1,
+            "min": 92,
+            "median": 92,
+            "p95": 92,
+            "max": 92,
+            "total": 92
+          },
+          "interaction": {
+            "count": 63,
+            "min": 16,
+            "median": 16,
+            "p95": 24,
+            "max": 56,
+            "total": 1240
+          },
+          "request": {
+            "count": 3,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 3
+          },
+          "time-to-results": {
+            "count": 2,
+            "min": 422.5,
+            "median": 480.20000000001164,
+            "p95": 537.9000000000233,
+            "max": 537.9000000000233,
+            "total": 960.4000000000233
+          },
+          "long-task": {
+            "count": 2,
+            "min": 55,
+            "median": 70,
+            "p95": 85,
+            "max": 85,
+            "total": 140
+          },
+          "long-animation-frame": {
+            "count": 2,
+            "min": 69.39999999996508,
+            "median": 94.75,
+            "p95": 120.10000000003492,
+            "max": 120.10000000003492,
+            "total": 189.5
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.870079040527344,
+            "median": 4.870079040527344,
+            "p95": 4.870079040527344,
+            "max": 4.870079040527344,
+            "total": 4.870079040527344
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      },
+      {
+        "durationMs": 7832.799999999988,
+        "metrics": {
+          "frame": {
+            "count": 467,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.700000000000728,
+            "max": 50,
+            "total": 7832.999999999997
+          },
+          "LCP": {
+            "count": 1,
+            "min": 84,
+            "median": 84,
+            "p95": 84,
+            "max": 84,
+            "total": 84
+          },
+          "interaction": {
+            "count": 60,
+            "min": 16,
+            "median": 16,
+            "p95": 24,
+            "max": 32,
+            "total": 1096
+          },
+          "request": {
+            "count": 2,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 2
+          },
+          "long-animation-frame": {
+            "count": 2,
+            "min": 52.40000000002328,
+            "median": 59.45000000001164,
+            "p95": 66.5,
+            "max": 66.5,
+            "total": 118.90000000002328
+          },
+          "time-to-results": {
+            "count": 2,
+            "min": 428.29999999998836,
+            "median": 476.8500000000058,
+            "p95": 525.4000000000233,
+            "max": 525.4000000000233,
+            "total": 953.7000000000116
+          },
+          "long-task": {
+            "count": 1,
+            "min": 54,
+            "median": 54,
+            "p95": 54,
+            "max": 54,
+            "total": 54
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.674888610839844,
+            "median": 4.674888610839844,
+            "p95": 4.674888610839844,
+            "max": 4.674888610839844,
+            "total": 4.674888610839844
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      },
+      {
+        "durationMs": 7792.599999999977,
+        "metrics": {
+          "frame": {
+            "count": 462,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.799999999999272,
+            "max": 66.69999999999982,
+            "total": 7783
+          },
+          "LCP": {
+            "count": 1,
+            "min": 64,
+            "median": 64,
+            "p95": 64,
+            "max": 64,
+            "total": 64
+          },
+          "interaction": {
+            "count": 54,
+            "min": 16,
+            "median": 16,
+            "p95": 24,
+            "max": 24,
+            "total": 968
+          },
+          "request": {
+            "count": 3,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 3
+          },
+          "time-to-results": {
+            "count": 2,
+            "min": 421.70000000001164,
+            "median": 458.29999999998836,
+            "p95": 494.8999999999651,
+            "max": 494.8999999999651,
+            "total": 916.5999999999767
+          },
+          "long-animation-frame": {
+            "count": 2,
+            "min": 63.20000000001164,
+            "median": 67.70000000001164,
+            "p95": 72.20000000001164,
+            "max": 72.20000000001164,
+            "total": 135.40000000002328
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "long-task": {
+            "count": 1,
+            "min": 53,
+            "median": 53,
+            "p95": 53,
+            "max": 53,
+            "total": 53
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.886650085449219,
+            "median": 4.886650085449219,
+            "p95": 4.886650085449219,
+            "max": 4.886650085449219,
+            "total": 4.886650085449219
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      },
+      {
+        "durationMs": 7839.899999999965,
+        "metrics": {
+          "frame": {
+            "count": 468,
+            "min": 16.5,
+            "median": 16.699999999999818,
+            "p95": 16.799999999999272,
+            "max": 50.09999999999991,
+            "total": 7833.099999999993
+          },
+          "LCP": {
+            "count": 1,
+            "min": 60,
+            "median": 60,
+            "p95": 60,
+            "max": 60,
+            "total": 60
+          },
+          "interaction": {
+            "count": 58,
+            "min": 16,
+            "median": 16,
+            "p95": 24,
+            "max": 24,
+            "total": 1144
+          },
+          "request": {
+            "count": 2,
+            "min": 1,
+            "median": 1,
+            "p95": 1,
+            "max": 1,
+            "total": 2
+          },
+          "time-to-results": {
+            "count": 2,
+            "min": 432.0999999999767,
+            "median": 473.29999999998836,
+            "p95": 514.5,
+            "max": 514.5,
+            "total": 946.5999999999767
+          },
+          "long-animation-frame": {
+            "count": 1,
+            "min": 60.40000000002328,
+            "median": 60.40000000002328,
+            "p95": 60.40000000002328,
+            "max": 60.40000000002328,
+            "total": 60.40000000002328
+          },
+          "wrong-when-settled": {
+            "count": 2,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "heap-mb": {
+            "count": 1,
+            "min": 4.679145812988281,
+            "median": 4.679145812988281,
+            "p95": 4.679145812988281,
+            "max": 4.679145812988281,
+            "total": 4.679145812988281
+          },
+          "dom-elements": {
+            "count": 1,
+            "min": 231,
+            "median": 231,
+            "p95": 231,
+            "max": 231,
+            "total": 231
+          }
+        }
+      }
+    ]
+  }
+]
