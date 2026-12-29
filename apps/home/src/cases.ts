@@ -17,7 +17,7 @@ export const cases: Case[] = [
     slug: "02-large-grid",
     title: "Large live grid",
     problem: "A table with 10,000 rows re-renders in full on every update.",
-    ready: false,
+    ready: true,
   },
   {
     slug: "03-data-formatting",

@@ -81,3 +81,22 @@ th:first-child {
   align-items: center;
   min-height: 2.25rem;
 }
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.results dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.results dd {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}

@@ -10,7 +10,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { cpus } from "node:os";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import type { PerfReport } from "@lab/perf-kit";
+import { summarize, type PerfReport } from "@lab/perf-kit";
 import { chromium, type Browser } from "playwright";
 import { preview } from "vite";
 import { scenarios, type Scenario } from "./scenarios.ts";
@@ -38,12 +38,22 @@ async function measure(browser: Browser, baseUrl: string, scenario: Scenario): P
   const page = await browser.newPage();
   try {
     const cdp = await page.context().newCDPSession(page);
-    await cdp.send("Emulation.setCPUThrottlingRate", { rate: cpuThrottle });
     await page.goto(new URL(scenario.path, baseUrl).href);
     await scenario.setup(page);
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate: cpuThrottle });
+    await scenario.start(page);
     await page.waitForTimeout(durationMs);
 
     const report = await page.evaluate(() => window.__PERF__?.report());
+    if (report) {
+      // The report is done, so none of this affects it.
+      await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
+      await cdp.send("HeapProfiler.collectGarbage");
+      const { usedSize } = await cdp.send("Runtime.getHeapUsage");
+      report.metrics["heap-mb"] = summarize([usedSize / 1024 / 1024]);
+      report.metrics["dom-elements"] = summarize([await page.locator("*").count()]);
+    }
+
     const missing = scenario.expects.filter((metric) => !report?.metrics[metric]);
     if (!report || missing.length > 0) {
       throw new Error(`${scenario.name}: missing metrics: ${missing.join(", ")}`);

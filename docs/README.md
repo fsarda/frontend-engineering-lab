@@ -3,5 +3,6 @@
 Published results, screenshots and articles go here.
 
 - [`results/01-stream-bursts.json`](results/01-stream-bursts.json): raw reports behind the table in [case 1](../apps/01-stream-bursts)
+- [`results/02-large-grid.json`](results/02-large-grid.json): the same for [case 2](../apps/02-large-grid)
 
 `pnpm bench` writes raw output to `benchmarks/results/`, which is not committed. When a case is finished, its raw reports are copied to `results/`, with the machine and settings used.

@@ -1,0 +1,17 @@
+{
+  "name": "@lab/large-grid",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "vite build" },
+  "dependencies": {
+    "@lab/data-sim": "workspace:*",
+    "@lab/perf-kit": "workspace:*",
+    "@lab/streams": "workspace:*",
+    "@lab/ui": "workspace:*",
+    "@tanstack/react-virtual": "^3.15.5",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "rxjs": "catalog:"
+  }
+}
