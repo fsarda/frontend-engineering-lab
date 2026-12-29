@@ -10,7 +10,7 @@ Common frontend performance problems, each solved twice (naive and optimized) an
 | [2. Large live grid](apps/02-large-grid) | 10,000 rows re-render on every update | From 1.4 to 60 FPS, with 4x CPU throttling |
 | [3. Data formatting](apps/03-data-formatting) | Formatting thousands of values per second | From 4 to 16 FPS, with 4x CPU throttling; each value about 40 to 75 times cheaper |
 | [4. Async races](apps/04-async-races) | Stale results and wasted requests | From 20 requests and wrong results to 2 requests and right ones |
-| [5. UI observability](apps/05-ui-observability) | No data on how the UI performs for real users | Planned |
+| [5. UI observability](apps/05-ui-observability) | Nobody knows how the UI performs in real use | A million samples in 147 bytes instead of 18.6 MB, with a Grafana dashboard |
 
 Each case README covers the problem, the hypothesis, the measurement, the solution, and the result with its trade-offs.
 
@@ -21,7 +21,7 @@ apps/
   home/           index page and a live check of the shared tools
   01-… to 05-…    one app per case
 packages/
-  perf-kit/       shared measurement: FPS, long tasks, React commits, Web Vitals
+  perf-kit/       shared measurement: FPS, long tasks, React commits, Web Vitals, visits
   data-sim/       seeded, simulated data
   streams/        RxJS operators shared by several cases
   ui/             base styles and shared controls
@@ -47,6 +47,7 @@ To run the benchmarks:
 pnpm --filter @lab/benchmarks exec playwright install chromium
 pnpm build
 pnpm bench      # 5 runs, 4x CPU throttling, median of the runs
+pnpm lighthouse # budgets for every page; needs Chrome
 ```
 
 ## Add a case

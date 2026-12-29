@@ -1,0 +1,17 @@
+caption {
+  padding: 1rem 0 0.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+/* Text columns after the first one. */
+th.text,
+td.text {
+  text-align: left;
+}
+
+/* Keeps "12 ms" on one line. */
+td:not(.text) {
+  white-space: nowrap;
+}

@@ -129,6 +129,10 @@ const FORMAT_COSTS = ["Currency", "Percent", "Compact currency", "Time"].flatMap
   ["new", "toLocaleString", "cached"].map((method) => `format:${value}:${method}`),
 );
 
+const MEASURING_COSTS = ["array", "histogram"].flatMap((name) =>
+  ["record", "percentile", "bytes", "p75"].map((figure) => `cost:${name}:${figure}`),
+);
+
 export const scenarios: Scenario[] = [
   {
     name: "toolkit-check",
@@ -174,4 +178,21 @@ export const scenarios: Scenario[] = [
   asyncRace("deferred", "useDeferredValue"),
   asyncRace("rxjs", "RxJS"),
   asyncRace("rxjs-transition", "RxJS and transition"),
+  {
+    name: "ui-observability-cost",
+    path: "/01-stream-bursts/",
+    // Also checks that a visit to a case reaches the panel.
+    async setup(page) {
+      await startFeed(page);
+      await page.waitForTimeout(500);
+      await page.getByRole("button", { name: "Stop feed" }).click();
+      await page.goto(new URL("../05-ui-observability/", page.url()).href);
+      await page.getByRole("rowheader", { name: "Stream bursts: Naive" }).first().waitFor();
+    },
+    async start(page) {
+      await page.getByRole("button", { name: "Compare" }).click();
+    },
+    expects: MEASURING_COSTS,
+    results: Object.fromEntries(MEASURING_COSTS.map((metric) => [metric, medianOf(metric)])),
+  },
 ];

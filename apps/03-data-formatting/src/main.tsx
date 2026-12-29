@@ -5,10 +5,10 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App.tsx";
 import "./styles.css";
 
-const { recorder } = startSession();
+const { recorder, visit } = startSession({ app: "03-data-formatting", marks: ["update"] });
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App recorder={recorder} />
+    <App recorder={recorder} visit={visit} />
   </StrictMode>,
 );

@@ -1,4 +1,5 @@
-import { MIN_INTERACTION_MS, type PerfReport, type Recorder } from "@lab/perf-kit";
+import { MIN_INTERACTION_MS, type PerfReport, type Recorder, type VisitCollector } from "@lab/perf-kit";
+import { useVisitRun } from "@lab/perf-kit/react";
 import { Choice, LiveResults } from "@lab/ui";
 import { Suspense, useEffect, useState } from "react";
 import { Results } from "./Results.tsx";
@@ -35,11 +36,12 @@ const results = ({ metrics }: PerfReport) => ({
   "Slowest key press": metrics.interaction ? `${metrics.interaction.max} ms` : `< ${MIN_INTERACTION_MS} ms`,
 });
 
-export function App({ recorder }: { recorder: Recorder }) {
+export function App({ recorder, visit }: { recorder: Recorder; visit: VisitCollector }) {
   const [version, setVersion] = useState<Version>("effect");
   const [failEvery, setFailEvery] = useState<number>(0);
   // A new key starts an empty search, with new results, whenever a setting changes.
   const run = `${version}-${failEvery}`;
+  useVisitRun(visit, VERSIONS[version].label, true);
 
   return (
     <main>

@@ -4,3 +4,4 @@ benchmarks/results/
 *.tsbuildinfo
 .DS_Store
 .env*
+.lighthouseci/

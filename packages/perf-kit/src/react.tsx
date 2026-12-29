@@ -1,5 +1,6 @@
-import { Profiler, type ReactNode } from "react";
+import { Profiler, useLayoutEffect, type ReactNode } from "react";
 import type { Recorder } from "./recorder.ts";
+import type { VisitCollector } from "./visits.ts";
 
 interface Props {
   /** Metric name; samples are stored as `commit:<id>`. */
@@ -23,4 +24,19 @@ export function CommitProfiler({ id, recorder, onCommit, children }: Props) {
       {children}
     </Profiler>
   );
+}
+
+/**
+ * Counts samples towards `variant` while `running` is on.
+ *
+ * A layout effect, because its cleanup runs before `CommitProfiler` reports
+ * the commit. A change of variant would otherwise add its first commit to the
+ * previous one.
+ */
+export function useVisitRun(visit: VisitCollector, variant: string, running: boolean): void {
+  useLayoutEffect(() => {
+    if (!running) return;
+    visit.start(variant);
+    return () => visit.stop();
+  }, [visit, variant, running]);
 }

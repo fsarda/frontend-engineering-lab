@@ -35,6 +35,6 @@ export const cases: Case[] = [
     slug: "05-ui-observability",
     title: "UI observability",
     problem: "Nobody knows how the UI performs on real users' devices.",
-    ready: false,
+    ready: true,
   },
 ];

@@ -25,6 +25,8 @@ jobs:
       # One short run: checks that the pages still report metrics, not how fast they are.
       - run: pnpm --filter @lab/benchmarks exec playwright install --with-deps chromium
       - run: pnpm bench --runs 1 --ms 2000
+      # Fails when a page goes over a budget in lighthouserc.json.
+      - run: pnpm lighthouse
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:

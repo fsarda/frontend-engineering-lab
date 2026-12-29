@@ -1,7 +1,7 @@
 import { createInstruments } from "@lab/data-sim";
-import { averageFps, longTaskShare, type PerfReport, type Recorder } from "@lab/perf-kit";
-import { CommitProfiler } from "@lab/perf-kit/react";
-import { Choice, LiveResults } from "@lab/ui";
+import { averageFps, longTaskShare, type PerfReport, type Recorder, type VisitCollector } from "@lab/perf-kit";
+import { CommitProfiler, useVisitRun } from "@lab/perf-kit/react";
+import { Choice, labelOf, LiveResults } from "@lab/ui";
 import { useState } from "react";
 import type { RowsInDom } from "./GridTable.tsx";
 import { LiveGrid, type Updates } from "./LiveGrid.tsx";
@@ -27,12 +27,13 @@ const results = (report: PerfReport) => ({
   "Main thread in long tasks": `${longTaskShare(report).toFixed(0)}%`,
 });
 
-export function App({ recorder }: { recorder: Recorder }) {
+export function App({ recorder, visit }: { recorder: Recorder; visit: VisitCollector }) {
   const [rowsInDom, setRowsInDom] = useState<RowsInDom>("all");
   const [updates, setUpdates] = useState<Updates>("root");
   const [running, setRunning] = useState(false);
   // A new key restarts the grid and its results whenever a setting changes.
   const run = `${rowsInDom}-${updates}`;
+  useVisitRun(visit, `${labelOf(ROWS, rowsInDom)}, ${labelOf(UPDATES, updates)}`, running);
 
   function recordRowRenders() {
     recorder.record("rows-rendered", rowRenders.count);
