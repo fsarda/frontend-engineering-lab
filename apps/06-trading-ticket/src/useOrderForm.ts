@@ -8,7 +8,6 @@ export type OrderFormState = ReturnType<typeof useOrderForm>;
 
 export function useOrderForm() {
   const [form, setForm] = useState(EMPTY);
-  const [searchText, setSearchText] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [failedChecks, setFailedChecks] = useState(0);
 
@@ -17,8 +16,6 @@ export function useOrderForm() {
     errors,
     /** Grows each time that `check` finds something to correct. */
     failedChecks,
-    searchText,
-    setSearchText,
     change(changes: Partial<OrderForm>) {
       setForm((current) => ({ ...current, ...changes }));
       // An error goes away as soon as its field changes, and comes back only on sending.

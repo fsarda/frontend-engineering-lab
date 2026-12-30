@@ -22,7 +22,7 @@ Both use the same [form](src/TicketView.tsx). Only how data reaches it, and how 
 | Prices | Every message | [Twice a second](src/QuoteStore.ts), always ending with the latest | [Case 1](../01-stream-bursts) |
 | Rendering | The whole ticket | Only the price and the value | [Case 2](../02-large-grid) |
 | Formatters | New in each render | Created once | [Case 3](../03-data-formatting) |
-| Search | Shows the last answer to arrive | `debounceTime` and `switchMap` | [Case 4](../04-async-races) |
+| Search | In the ticket, and shows the last answer to arrive | [Its own component](src/StockSearch.tsx), with `debounceTime` and `switchMap` | [Case 4](../04-async-races) |
 | Double click | Sends two orders | [`exhaustMap`](src/sendOrders.ts) ignores the second | |
 | Price moved | Fills at the new price | Rejects it over 0.15% worse, and asks again | |
 | No answer | Waits forever | Gives up after 2.5 s, and checks the same order by its ID | |
