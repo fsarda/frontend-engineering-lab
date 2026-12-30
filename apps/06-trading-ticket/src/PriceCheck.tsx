@@ -46,7 +46,7 @@ export function PriceCheck({ form, quote, formatters, onConfirm, error }: Props)
     <>
       <div className="field">
         <span id={`${id}-label`}>Profit or loss</span>
-        <p className="value" aria-labelledby={`${id}-label`} aria-describedby={`${id}-hint`}>
+        <p className="value" data-loss={estimate !== undefined && estimate.difference < 0} aria-labelledby={`${id}-label`} aria-describedby={`${id}-hint`}>
           {estimate
             ? [
                 // The broker looks for a better price, so a limit is the worst case.
