@@ -67,7 +67,7 @@ pnpm bench --only trading-ticket --ms 1000
 - **A limit or stop price is compared with the market while you type**, with the estimated profit or loss. The ticket does not know what you paid, so the estimate is against trading now at the market price. For a limit it is the worst case, because the order can fill at a better price.
 - **A price far from the market has to be confirmed.** For a limit, that is more than 2% worse than the market. Any limit worse than the market gets a warning. A confirmation is for one exact order: changing anything withdraws it.
 - **Stops follow another rule.** A stop to sell is below the market on purpose, so a loss is normal and gets an explanation instead of a warning. It needs confirmation beyond 10%. A stop on the other side of the market would fill at once, so it is not allowed.
-- **"1,000" is rejected**, because it is a thousand in English and one in Spanish.
+- **Quantities can have up to four decimals**, with a point or a comma. "1,000" is a thousand in English and one in Spanish: the ticket reads it as one, says so while you type, and says how to write a thousand.
 - **Screen readers are told about results, not prices.** A live region with prices would never stop talking.
 - **Nothing depends on color alone.** The side in use also has bold text and an underline.
 - **The quantity is cleared after each order**, so that pressing again does not repeat it.

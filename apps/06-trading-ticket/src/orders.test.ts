@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import { explainQuantity } from "./format.ts";
 import { toQuote } from "./market.ts";
 import { checkForm, isTriggered, parsePrice, parseQuantity, type OrderForm } from "./orders.ts";
 
@@ -12,11 +13,23 @@ const form: OrderForm = {
   confirmed: false,
 };
 
-test("does not guess what a thousands separator means", () => {
-  expect(["100", " 7 ", "1,000", "1.5", "0", "-1", "9999999", ""].map(parseQuantity)).toEqual([
-    100, 7, ...Array(6).fill(undefined),
-  ]);
+test("reads decimals with a point or a comma, and no thousands separators", () => {
+  expect(["100", " 7 ", "1.5", "1,5", "0,0001", "1,000"].map(parseQuantity)).toEqual([100, 7, 1.5, 1.5, 0.0001, 1]);
+  expect(["1.00001", "1,000.5", "1.", ".5", "0", "0.0", "-1", "1000000.5", ""].map(parseQuantity)).toEqual(
+    Array(9).fill(undefined),
+  );
   expect(["101.5", "101,50", "1,000", "0", "x"].map(parsePrice)).toEqual([101.5, 101.5, undefined, undefined, undefined]);
+});
+
+test("says how a quantity with decimals was read", () => {
+  expect(["100", "1,5", "1,000", "2.500", "0,125", "1,00001"].map(explainQuantity)).toEqual([
+    "",
+    "Read as 1.5 shares.",
+    "Read as 1 share. For thousands, type 1000.",
+    "Read as 2.5 shares. For thousands, type 2500.",
+    "Read as 0.125 shares.",
+    "",
+  ]);
 });
 
 test("the spread is never zero", () => {

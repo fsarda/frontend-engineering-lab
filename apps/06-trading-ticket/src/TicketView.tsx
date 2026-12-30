@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
+import { explainQuantity } from "./format.ts";
 import type { OrderType } from "./orders.ts";
 import type { Side } from "./market.ts";
 import type { OrderFormState } from "./useOrderForm.ts";
@@ -124,7 +125,7 @@ export function TicketView({
           </p>
           <NumberField
             label="Quantity"
-            inputMode="numeric"
+            hint={explainQuantity(form.quantity)}
             value={form.quantity}
             error={errors.quantity}
             onChange={(quantity) => change({ quantity })}
@@ -134,7 +135,6 @@ export function TicketView({
               label={
                 form.type === "limit" ? "Limit price (€)" : "Stop price (€)"
               }
-              inputMode="decimal"
               value={form.price}
               error={errors.price}
               onChange={(price) => change({ price })}
@@ -154,7 +154,8 @@ export function TicketView({
 
 interface NumberFieldProps {
   label: string;
-  inputMode: "numeric" | "decimal";
+  /** How the ticket understood the value. */
+  hint?: string;
   value: string;
   error: string | undefined;
   onChange(value: string): void;
@@ -163,7 +164,7 @@ interface NumberFieldProps {
 /** A text box, because `type="number"` changes its value when the mouse wheel moves over it. */
 function NumberField({
   label,
-  inputMode,
+  hint,
   value,
   error,
   onChange,
@@ -175,13 +176,18 @@ function NumberField({
       <input
         id={id}
         type="text"
-        inputMode={inputMode}
+        inputMode="decimal"
         autoComplete="off"
         value={value}
         aria-invalid={error !== undefined}
         aria-describedby={`${id}-error`}
         onChange={(event) => onChange(event.target.value)}
       />
+      {hint !== undefined && (
+        <p className="hint" role="status">
+          {hint}
+        </p>
+      )}
       <p className="error" id={`${id}-error`}>
         {error}
       </p>
