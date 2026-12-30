@@ -1,8 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import type { OrderType } from "./orders.ts";
 import type { Side } from "./market.ts";
-import type { StockResults } from "./stocks.ts";
-import { StockSearch } from "./StockSearch.tsx";
 import type { OrderFormState } from "./useOrderForm.ts";
 
 const SIDES: { value: Side; label: string }[] = [
@@ -17,7 +15,7 @@ const TYPES: { value: OrderType; label: string; hint: string }[] = [
 
 interface Props {
   state: OrderFormState;
-  results: StockResults;
+  stockSearch: ReactNode;
   prices: ReactNode;
   value: ReactNode;
   sending: boolean;
@@ -28,7 +26,7 @@ interface Props {
 }
 
 /** The ticket as people see it. Both versions use it: only how data reaches it differs. */
-export function TicketView({ state, results, prices, value, sending, submitLabel = "Send order", outcome, onSend }: Props) {
+export function TicketView({ state, stockSearch, prices, value, sending, submitLabel = "Send order", outcome, onSend }: Props) {
   const { form, errors, failedChecks, change } = state;
   const id = useId();
   const element = useRef<HTMLFormElement>(null);
@@ -49,17 +47,7 @@ export function TicketView({ state, results, prices, value, sending, submitLabel
         onSend();
       }}
     >
-      <StockSearch
-        text={state.searchText}
-        onTextChange={state.setSearchText}
-        results={results}
-        selected={form.stock}
-        onSelect={(stock) => {
-          change({ stock });
-          state.setSearchText(stock.name);
-        }}
-        error={errors.stock}
-      />
+      {stockSearch}
 
       <p className="selected">
         {form.stock ? (

@@ -1,67 +1,50 @@
 import type { Recorder } from "@lab/perf-kit";
-import { searchPipeline, toObservable } from "@lab/streams";
-import { useEffect, useState, useSyncExternalStore } from "react";
-import { Subject } from "rxjs";
+import { useSyncExternalStore } from "react";
 import { describeOrder, formatters } from "./format.ts";
 import type { Side } from "./market.ts";
 import type { TicketProps } from "./NaiveTicket.tsx";
-import type { Order, OrderForm } from "./orders.ts";
+import type { OrderForm } from "./orders.ts";
 import { OrderValue } from "./OrderValue.tsx";
 import { PriceBox } from "./PriceBox.tsx";
-import { QuoteStore } from "./QuoteStore.ts";
-import { sendOrders, type SendState } from "./sendOrders.ts";
-import { NO_STOCKS, toErrorStocks } from "./stocks.ts";
+import type { QuoteStore } from "./QuoteStore.ts";
+import type { SendState } from "./sendOrders.ts";
+import { StockSearch } from "./StockSearch.tsx";
 import { TicketView } from "./TicketView.tsx";
 import { useOrderForm } from "./useOrderForm.ts";
+import { useOrderSubmission } from "./useOrderSubmission.ts";
+import { useQuotes } from "./useQuotes.ts";
 
 /** Prices render only where they are shown, and sending expects things to go wrong. */
 export function Ticket({ market, service, search, recorder }: TicketProps) {
   const state = useOrderForm();
   const { stock, side } = state.form;
-  const [store] = useState(() => new QuoteStore());
-  const [queries] = useState(() => new Subject<string>());
-  const [orders] = useState(() => new Subject<Order>());
-  const [results, setResults] = useState(NO_STOCKS);
-  const [sent, setSent] = useState<SendState>({ status: "idle" });
-
-  useEffect(() => {
-    const subscription = queries
-      .pipe(searchPipeline({ search: toObservable(search), empty: NO_STOCKS, toErrorResults: toErrorStocks }))
-      .subscribe(setResults);
-    return () => subscription.unsubscribe();
-  }, [queries, search]);
-
-  const query = state.searchText.trim();
-  useEffect(() => queries.next(query), [queries, query]);
-
-  useEffect(() => (stock ? store.follow(market.quotes(stock)) : undefined), [store, market, stock]);
-
-  useEffect(() => {
-    const subscription = orders.pipe(sendOrders((order) => service.place(order))).subscribe((next) => {
-      setSent(next);
-      if (next.status === "placed") state.clearQuantity();
-    });
-    return () => subscription.unsubscribe();
-    // `clearQuantity` only uses a state setter, so any render's copy works.
-  }, [orders, service]);
+  const store = useQuotes(market, stock);
+  const { sent, submit } = useOrderSubmission(service, state.clearQuantity);
 
   function send() {
     // An order without an answer comes first. A new one could be a second copy of it.
     if (sent.status === "unknown") {
-      orders.next(sent.order);
+      submit(sent.order);
       return;
     }
     const quote = store.get();
     const order = state.check(quote);
     if (!order || !quote) return;
     const expected = order.type === "market" ? { expectedPrice: order.side === "buy" ? quote.ask : quote.bid } : {};
-    orders.next({ ...order, ...expected, id: crypto.randomUUID() });
+    submit({ ...order, ...expected, id: crypto.randomUUID() });
   }
 
   return (
     <TicketView
       state={state}
-      results={results}
+      stockSearch={
+        <StockSearch
+          search={search}
+          selected={stock}
+          onSelect={(stock) => state.change({ stock })}
+          error={state.errors.stock}
+        />
+      }
       prices={<LivePriceBox store={store} side={side} recorder={recorder} />}
       value={<LiveOrderValue store={store} form={state.form} />}
       sending={sent.status === "sending"}

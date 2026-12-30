@@ -5,6 +5,7 @@ import type { Market, Quote } from "./market.ts";
 import type { OrderService } from "./orderService.ts";
 import { OrderValue } from "./OrderValue.tsx";
 import { PriceBox } from "./PriceBox.tsx";
+import { StockCombobox } from "./StockCombobox.tsx";
 import { NO_STOCKS, toErrorStocks, type SearchStocks } from "./stocks.ts";
 import { TicketView } from "./TicketView.tsx";
 import { useOrderForm } from "./useOrderForm.ts";
@@ -20,13 +21,14 @@ export interface TicketProps {
 export function NaiveTicket({ market, service, search, recorder }: TicketProps) {
   const state = useOrderForm();
   const { stock } = state.form;
+  const [searchText, setSearchText] = useState("");
   const [results, setResults] = useState(NO_STOCKS);
   const [quote, setQuote] = useState<Quote>();
   const [sending, setSending] = useState(false);
   const [message, setMessage] = useState("");
   const formatters = createFormatters();
 
-  const query = state.searchText.trim();
+  const query = searchText.trim();
   useEffect(() => {
     if (query !== "") search(query).then(setResults, (error: unknown) => setResults(toErrorStocks(query, error)));
   }, [query, search]);
@@ -51,8 +53,17 @@ export function NaiveTicket({ market, service, search, recorder }: TicketProps) 
   return (
     <TicketView
       state={state}
-      // The common mistake: taking the last results to arrive for those of the current text.
-      results={{ ...results, query }}
+      stockSearch={
+        <StockCombobox
+          text={searchText}
+          onTextChange={setSearchText}
+          // The common mistake: taking the last results to arrive for those of the current text.
+          results={{ ...results, query }}
+          selected={stock}
+          onSelect={(stock) => state.change({ stock })}
+          error={state.errors.stock}
+        />
+      }
       prices={<PriceBox quote={quote} side={state.form.side} formatters={formatters} recorder={recorder} />}
       value={<OrderValue form={state.form} quote={quote} formatters={formatters} />}
       sending={sending}
