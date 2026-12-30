@@ -1,3 +1,4 @@
+import { comparePrice } from "./comparePrice.ts";
 import { priceFor, type Quote, type Side } from "./market.ts";
 import type { Stock } from "./stocks.ts";
 
@@ -23,9 +24,11 @@ export interface OrderForm {
   type: OrderType;
   quantity: string;
   price: string;
+  /** The person has confirmed a price that is far from the market. */
+  confirmed: boolean;
 }
 
-export type FormErrors = Partial<Record<"stock" | "side" | "quantity" | "price", string>>;
+export type FormErrors = Partial<Record<"stock" | "side" | "quantity" | "price" | "confirmed", string>>;
 
 const MAX_QUANTITY = 1_000_000;
 
@@ -55,10 +58,12 @@ export function checkForm(form: OrderForm, quote: Quote | undefined): Checked {
   if (!quantity) errors.quantity = "Enter a whole number from 1 to a million, without separators.";
   if (type !== "market") {
     if (!price) errors.price = "Enter a price, such as 101.50.";
-    else if (type === "stop" && side && quote) {
-      const current = priceFor(quote, side);
-      if (side === "buy" ? price <= current : price >= current) {
+    else if (side && quote) {
+      const verdict = comparePrice({ side, type, price }, quote)?.verdict;
+      if (verdict === "wrong-side") {
         errors.price = `A stop to ${side} must be ${side === "buy" ? "above" : "below"} the current price.`;
+      } else if (verdict === "far" && !form.confirmed) {
+        errors.confirmed = "Confirm this price, or change it.";
       }
     }
   }

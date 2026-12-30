@@ -3,6 +3,9 @@ import { type Order } from "./orders.ts";
 export function createFormatters() {
   return {
     price: new Intl.NumberFormat("en", { style: "currency", currency: "EUR" }),
+    /** With a sign: a gain or a loss. */
+    change: new Intl.NumberFormat("en", { style: "currency", currency: "EUR", signDisplay: "exceptZero" }),
+    percent: new Intl.NumberFormat("en", { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 }),
     quantity: new Intl.NumberFormat("en"),
   };
 }

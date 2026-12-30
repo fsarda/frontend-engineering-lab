@@ -2,7 +2,14 @@ import { useState } from "react";
 import type { Quote } from "./market.ts";
 import { checkForm, type FormErrors, type Order, type OrderForm } from "./orders.ts";
 
-const EMPTY: OrderForm = { stock: undefined, side: undefined, type: "market", quantity: "", price: "" };
+const EMPTY: OrderForm = {
+  stock: undefined,
+  side: undefined,
+  type: "market",
+  quantity: "",
+  price: "",
+  confirmed: false,
+};
 
 export type OrderFormState = ReturnType<typeof useOrderForm>;
 
@@ -17,11 +24,13 @@ export function useOrderForm() {
     /** Grows each time that `check` finds something to correct. */
     failedChecks,
     change(changes: Partial<OrderForm>) {
-      setForm((current) => ({ ...current, ...changes }));
+      // A confirmation is for one exact order, so any other change withdraws it.
+      setForm((current) => ({ ...current, confirmed: false, ...changes }));
       // An error goes away as soon as its field changes, and comes back only on sending.
       setErrors((current) => {
         const remaining = { ...current };
         for (const field of Object.keys(changes)) delete remaining[field as keyof FormErrors];
+        delete remaining.confirmed;
         if (changes.type || changes.side) delete remaining.price;
         return remaining;
       });
@@ -35,7 +44,7 @@ export function useOrderForm() {
     },
     /** Keeps the stock and side, so that another order is quick but never an accidental copy. */
     clearQuantity() {
-      setForm((current) => ({ ...current, quantity: "" }));
+      setForm((current) => ({ ...current, quantity: "", confirmed: false }));
     },
   };
 }

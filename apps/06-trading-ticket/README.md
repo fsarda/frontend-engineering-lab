@@ -64,6 +64,9 @@ pnpm bench --only trading-ticket --ms 1000
 - **Keyboard:** the whole order can be placed without a mouse. The search follows the ARIA combobox pattern, and Enter in the list chooses a stock without sending the order.
 - **No default side.** Choosing buy or sell is always a decision.
 - **Errors appear on sending**, next to each field, and the focus goes to the first one. The button is never disabled without a reason.
+- **A limit or stop price is compared with the market while you type**, with the estimated profit or loss. The ticket does not know what you paid, so the estimate is against trading now at the market price. For a limit it is the worst case, because the order can fill at a better price.
+- **A price far from the market has to be confirmed.** For a limit, that is more than 2% worse than the market. Any limit worse than the market gets a warning. A confirmation is for one exact order: changing anything withdraws it.
+- **Stops follow another rule.** A stop to sell is below the market on purpose, so a loss is normal and gets an explanation instead of a warning. It needs confirmation beyond 10%. A stop on the other side of the market would fill at once, so it is not allowed.
 - **"1,000" is rejected**, because it is a thousand in English and one in Spanish.
 - **Screen readers are told about results, not prices.** A live region with prices would never stop talking.
 - **Nothing depends on color alone.** The side in use also has bold text and an underline.
@@ -73,6 +76,7 @@ pnpm bench --only trading-ticket --ms 1000
 
 - **The price on screen can be half a second old.** That is why a market order carries the price that the person saw, and the broker compares it.
 - **A tolerance is a business decision.** With 0, most orders in a fast market would be rejected. With too much, it protects nobody.
+- **So are the 2% and 10% of the price check.** Volatile stocks need more room. The check runs only in the ticket, so a real broker has to repeat it.
 - **Safe retries need the server's help.** The ticket creates the ID, but the broker has to recognize it.
 - **`disabled` would also stop a double click**, but it would leave the naive ticket stuck when there is no answer.
 - **The simulated broker is simple.** It has no partial fills, trading hours or balance checks, and orders are lost when the page closes.
