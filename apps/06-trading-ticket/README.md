@@ -19,7 +19,7 @@ Both use the same [form](src/TicketView.tsx). Only how data reaches it, and how 
 
 | | [Naive](src/NaiveTicket.tsx) | [Optimized](src/Ticket.tsx) | From |
 | --- | --- | --- | --- |
-| Prices | Every message | [Four times a second](src/QuoteStore.ts), always ending with the latest | [Case 1](../01-stream-bursts) |
+| Prices | Every message | [Twice a second](src/QuoteStore.ts), always ending with the latest | [Case 1](../01-stream-bursts) |
 | Rendering | The whole ticket | Only the price and the value | [Case 2](../02-large-grid) |
 | Formatters | New in each render | Created once | [Case 3](../03-data-formatting) |
 | Search | Shows the last answer to arrive | `debounceTime` and `switchMap` | [Case 4](../04-async-races) |
@@ -44,13 +44,13 @@ The visits also reach the panel of [case 5](../05-ui-observability).
 | Version | Prices per second | FPS | Rendering, per second | A price stays on screen | Slowest key press |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Naive | 100 | 60 | 106 ms | 12 ms | 32 ms (32–48) |
-| Optimized | 100 | 60 | 9 ms | 251 ms | 24 ms (24–32) |
+| Optimized | 100 | 60 | 5 ms | 501 ms | 24 ms (24–24) |
 | Naive | 1,000 | 60 | 173 ms | 6 ms | 24 ms (16–32) |
-| Optimized | 1,000 | 60 | 10 ms | 251 ms | 32 ms (24–32) |
+| Optimized | 1,000 | 60 | 5 ms | 501 ms | 24 ms (16–32) |
 
-**The naive version is fast enough.** It spends 11 to 17 times more on rendering, but a ticket is small, so there is time to spare. In a page with several tickets or a large grid, that work would add up.
+**The naive version is fast enough.** It spends about 20 to 35 times more on rendering, but a ticket is small, so there is time to spare. In a page with several tickets or a large grid, that work would add up.
 
-**The reason to slow prices down is reading them.** A price that stays for 12 ms is a blur.
+**The reason to slow prices down is reading them.** A price that stays for 12 ms is a blur. In the optimized version, each one stays for at least half a second. It uses `throttleTime` and not `debounceTime`, which waits for a pause that a busy stock never has.
 
 **How it was measured.** Production build in headless Chromium 159, on a shared cloud machine (Intel Xeon at 2.30 GHz, no GPU). [Raw reports](../../docs/results/06-trading-ticket.json). To repeat it (about 3 minutes):
 
@@ -71,7 +71,7 @@ pnpm bench --only trading-ticket --ms 1000
 
 ## Trade-offs
 
-- **The price on screen can be 250 ms old.** That is why a market order carries the price that the person saw, and the broker compares it.
+- **The price on screen can be half a second old.** That is why a market order carries the price that the person saw, and the broker compares it.
 - **A tolerance is a business decision.** With 0, most orders in a fast market would be rejected. With too much, it protects nobody.
 - **Safe retries need the server's help.** The ticket creates the ID, but the broker has to recognize it.
 - **`disabled` would also stop a double click**, but it would leave the naive ticket stuck when there is no answer.
