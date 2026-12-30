@@ -3,14 +3,14 @@ import { useSyncExternalStore } from "react";
 import { describeOrder, formatters } from "./format.ts";
 import type { Side } from "./market.ts";
 import type { TicketProps } from "./NaiveTicket.tsx";
-import type { OrderForm } from "./orders.ts";
 import { OrderValue } from "./OrderValue.tsx";
 import { PriceBox } from "./PriceBox.tsx";
+import { PriceCheck } from "./PriceCheck.tsx";
 import type { QuoteStore } from "./QuoteStore.ts";
 import type { SendState } from "./sendOrders.ts";
 import { StockSearch } from "./StockSearch.tsx";
 import { TicketView } from "./TicketView.tsx";
-import { useOrderForm } from "./useOrderForm.ts";
+import { useOrderForm, type OrderFormState } from "./useOrderForm.ts";
 import { useOrderSubmission } from "./useOrderSubmission.ts";
 import { useQuotes } from "./useQuotes.ts";
 
@@ -46,7 +46,7 @@ export function Ticket({ market, service, search, recorder }: TicketProps) {
         />
       }
       prices={<LivePriceBox store={store} side={side} recorder={recorder} />}
-      value={<LiveOrderValue store={store} form={state.form} />}
+      value={<LiveOrderValue store={store} state={state} />}
       sending={sent.status === "sending"}
       submitLabel={sent.status === "unknown" ? "Check order" : "Send order"}
       outcome={<Outcome sent={sent} />}
@@ -60,9 +60,21 @@ function LivePriceBox({ store, ...props }: { store: QuoteStore; side: Side | und
   return <PriceBox quote={quote} formatters={formatters} {...props} />;
 }
 
-function LiveOrderValue({ store, form }: { store: QuoteStore; form: OrderForm }) {
+function LiveOrderValue({ store, state }: { store: QuoteStore; state: OrderFormState }) {
   const quote = useSyncExternalStore(store.subscribe, store.get);
-  return <OrderValue form={form} quote={quote} formatters={formatters} />;
+  const { form, errors, change } = state;
+  return (
+    <>
+      <OrderValue form={form} quote={quote} formatters={formatters} />
+      <PriceCheck
+        form={form}
+        quote={quote}
+        formatters={formatters}
+        onConfirm={(confirmed) => change({ confirmed })}
+        error={errors.confirmed}
+      />
+    </>
+  );
 }
 
 function describeOutcome(sent: SendState): string {

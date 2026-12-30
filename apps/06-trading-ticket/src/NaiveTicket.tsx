@@ -5,6 +5,7 @@ import type { Market, Quote } from "./market.ts";
 import type { OrderService } from "./orderService.ts";
 import { OrderValue } from "./OrderValue.tsx";
 import { PriceBox } from "./PriceBox.tsx";
+import { PriceCheck } from "./PriceCheck.tsx";
 import { StockCombobox } from "./StockCombobox.tsx";
 import { NO_STOCKS, toErrorStocks, type SearchStocks } from "./stocks.ts";
 import { TicketView } from "./TicketView.tsx";
@@ -65,7 +66,18 @@ export function NaiveTicket({ market, service, search, recorder }: TicketProps) 
         />
       }
       prices={<PriceBox quote={quote} side={state.form.side} formatters={formatters} recorder={recorder} />}
-      value={<OrderValue form={state.form} quote={quote} formatters={formatters} />}
+      value={
+        <>
+          <OrderValue form={state.form} quote={quote} formatters={formatters} />
+          <PriceCheck
+            form={state.form}
+            quote={quote}
+            formatters={formatters}
+            onConfirm={(confirmed) => state.change({ confirmed })}
+            error={state.errors.confirmed}
+          />
+        </>
+      }
       sending={sending}
       outcome={<p role="status">{message}</p>}
       onSend={send}

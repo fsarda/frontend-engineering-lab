@@ -9,6 +9,7 @@ const form: OrderForm = {
   type: "market",
   quantity: "10",
   price: "",
+  confirmed: false,
 };
 
 test("does not guess what a thousands separator means", () => {
