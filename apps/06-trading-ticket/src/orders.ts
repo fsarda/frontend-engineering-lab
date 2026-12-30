@@ -32,9 +32,13 @@ export type FormErrors = Partial<Record<"stock" | "side" | "quantity" | "price" 
 
 const MAX_QUANTITY = 1_000_000;
 
+/**
+ * Reads a quantity with up to four decimals, after a point or a comma. There
+ * are no thousands separators, so "1,000" is one. The ticket shows how it was
+ * read, because in English it looks like a thousand.
+ */
 export function parseQuantity(text: string): number | undefined {
-  // "1,000" is a thousand in English and one in Spanish, so accept neither.
-  const quantity = /^\d+$/.test(text.trim()) ? Number(text) : 0;
+  const quantity = /^\d+([.,]\d{1,4})?$/.test(text.trim()) ? Number(text.trim().replace(",", ".")) : 0;
   return quantity > 0 && quantity <= MAX_QUANTITY ? quantity : undefined;
 }
 
@@ -55,7 +59,7 @@ export function checkForm(form: OrderForm, quote: Quote | undefined): Checked {
   if (!stock) errors.stock = "Choose a stock from the list.";
   else if (!quote) errors.stock = "Wait for the first price of this stock.";
   if (!side) errors.side = "Choose buy or sell.";
-  if (!quantity) errors.quantity = "Enter a whole number from 1 to a million, without separators.";
+  if (!quantity) errors.quantity = "Enter a number up to a million, such as 100 or 1.5, with up to four decimals.";
   if (type !== "market") {
     if (!price) errors.price = "Enter a price, such as 101.50.";
     else if (side && quote) {
